@@ -346,9 +346,11 @@ const CurriculumPage = () => {
                   <span className="hidden sm:inline">Back</span>
                 </Button>
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shadow-md">
-                    <GraduationCap className="h-6 w-6 text-white" />
-                  </div>
+                  <img 
+                    src="/ict360-logo.png" 
+                    alt="ICT360" 
+                    className="h-10 w-auto object-contain"
+                  />
                   <div>
                     <h1 className="text-xl sm:text-2xl font-bold text-slate-800">{boardParam}</h1>
                     <p className="text-sm text-slate-600">ICT360 Curriculum</p>
