@@ -470,6 +470,7 @@ const CurriculumPage = () => {
                   ))}
                 </TabsList>
               </Tabs>
+              </div>
             </div>
 
             {/* Filter Buttons */}
