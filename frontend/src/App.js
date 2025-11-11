@@ -535,8 +535,8 @@ const CurriculumPage = () => {
 
           {/* Curriculum Grid */}
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-              {[...Array(6)].map((_, i) => (
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+              {[...Array(5)].map((_, i) => (
                 <div key={i} className="h-80 bg-white rounded-xl animate-pulse" />
               ))}
             </div>
@@ -547,7 +547,7 @@ const CurriculumPage = () => {
               <p className="text-base sm:text-lg text-slate-500">Try adjusting your filters or search term</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
               {curriculum.map((item) => (
                 <Card
                   key={item.id}
