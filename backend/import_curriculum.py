@@ -54,6 +54,28 @@ async def import_curriculum_data():
                 if not thumbnail or thumbnail == 'nan':
                     thumbnail = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400"
                 
+                # Extract grade information
+                grade_val = str(row.get('Grade', '')).strip()
+                if not grade_val or grade_val == 'nan':
+                    # Try extracting from CBSE or other board alignment columns
+                    cbse_grade = row.get('CBSE (Grade alignment)', '')
+                    if pd.notna(cbse_grade):
+                        grade_val = f"Grade {int(cbse_grade)}"
+                    else:
+                        grade_val = "Grade 1"
+                elif not grade_val.startswith('Grade'):
+                    grade_val = f"Grade {grade_val}"
+                
+                # Extract board/club information
+                board_val = str(row.get('Club name ', 'CBSE')).strip()
+                if not board_val or board_val == 'nan':
+                    board_val = "CBSE"
+                    
+                # Extract type as secondary category
+                type_val = str(row.get('Type', 'Lesson')).strip()
+                if type_val and type_val != 'nan':
+                    board_val = type_val  # Use Type as board for better categorization
+                
                 # Build curriculum item
                 item = {
                     "id": str(uuid.uuid4()),
@@ -62,10 +84,10 @@ async def import_curriculum_data():
                     "concepts": concepts[:5] if len(concepts) > 5 else concepts,  # Limit to 5 concepts
                     "sessions": sessions,
                     "thumbnail": thumbnail,
-                    "grade": str(row.get('Grade Type', 'Grade 1')).strip(),
+                    "grade": grade_val,
                     "module": str(row.get('Module', 'General')).strip(),
                     "tool": str(row.get('Tool/ Software', 'Various Tools')).strip(),
-                    "board": str(row.get('Club name', 'General')).strip(),  # Using Club name as board
+                    "board": board_val,
                     "created_at": datetime.now(timezone.utc).isoformat(),
                     "updated_at": datetime.now(timezone.utc).isoformat()
                 }
