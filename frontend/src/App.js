@@ -131,7 +131,7 @@ const BoardSelection = () => {
                       backfaceVisibility: 'hidden'
                     }}
                   >
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl h-full flex flex-col" style={{ transition: 'all 0.3s ease' }}>
+                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl aspect-square flex flex-col" style={{ transition: 'all 0.3s ease' }}>
                       {/* Board Label */}
                       <div className="relative">
                         <div 
@@ -148,7 +148,7 @@ const BoardSelection = () => {
                           <img 
                             src="/ict360-logo.png" 
                             alt="ICT360 Logo"
-                            className="w-28 h-28 object-contain group-hover:scale-110"
+                            className="w-24 h-24 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -156,7 +156,7 @@ const BoardSelection = () => {
                           <img 
                             src="/cbse-logo.png" 
                             alt="CBSE Logo"
-                            className="w-28 h-28 object-contain group-hover:scale-110"
+                            className="w-24 h-24 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -164,7 +164,7 @@ const BoardSelection = () => {
                           <img 
                             src="/cambridge-logo.png" 
                             alt="Cambridge Logo"
-                            className="w-28 h-28 object-contain group-hover:scale-110"
+                            className="w-24 h-24 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -172,19 +172,19 @@ const BoardSelection = () => {
                           <img 
                             src="/state-logo.png" 
                             alt="State Board Logo"
-                            className="w-full h-28 object-contain group-hover:scale-110 px-2"
+                            className="w-full h-24 object-contain group-hover:scale-110 px-2"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
                         {!['CBSE', 'CAMBRIDGE', 'STATE BOARD', 'ICT360'].includes(board) && (
                           <div 
-                            className="w-28 h-28 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110"
+                            className="w-24 h-24 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110"
                             style={{ 
                               backgroundColor: data.bgColor,
                               transition: 'transform 0.3s ease'
                             }}
                           >
-                            <GraduationCap className="h-16 w-16 text-white" />
+                            <GraduationCap className="h-14 w-14 text-white" />
                           </div>
                         )}
                       </div>
