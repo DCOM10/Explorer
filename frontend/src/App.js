@@ -83,36 +83,36 @@ const BoardSelection = () => {
       {/* Content */}
       <div className="relative z-10">
         {/* Header with Logo */}
-        <header className="pt-8 sm:pt-12 pb-6">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-center mb-8">
-              <div className="bg-white rounded-xl px-8 py-4 shadow-2xl">
-                <h1 className="text-3xl sm:text-4xl font-bold text-[#1e40af]">ICT360</h1>
-                <p className="text-sm text-slate-600 text-center">TechED Ecosystem</p>
+        <header className="pt-4 pb-3">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex justify-center">
+              <div className="bg-white rounded-lg px-6 py-2 shadow-xl">
+                <h1 className="text-2xl font-bold text-[#1e40af]">ICT360</h1>
+                <p className="text-xs text-slate-600 text-center">TechED Ecosystem</p>
               </div>
             </div>
           </div>
         </header>
 
         {/* Main Content */}
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          <div className="text-center mb-12 sm:mb-16">
-            <div className="bg-[#1e40af] rounded-2xl px-6 py-4 inline-block shadow-xl">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-white">
+        <main className="max-w-5xl mx-auto px-4 py-4">
+          <div className="text-center mb-6">
+            <div className="bg-[#1e40af] rounded-xl px-4 py-2 inline-block shadow-lg">
+              <h2 className="text-base lg:text-lg font-medium text-white">
                 Select and Explore the ICT Curriculum Aligned with Your National Education Board / Standards.
               </h2>
             </div>
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-72 bg-white/10 rounded-3xl animate-pulse" />
+                <div key={i} className="h-64 bg-white/10 rounded-2xl animate-pulse" />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6 max-w-3xl mx-auto">
-              {boards.map((board) => {
+            <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
+              {sortedBoards.map((board) => {
                 const data = boardData[board] || boardData["ICT360"];
                 return (
                   <div
