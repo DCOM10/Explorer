@@ -132,14 +132,39 @@ const BoardSelection = () => {
 
                       {/* Logo Area */}
                       <div className="flex-1 flex items-center justify-center py-8 px-6">
-                        {board === 'ICT360' ? (
+                        {board === 'ICT360' && (
                           <img 
                             src="/ict360-logo.png" 
                             alt="ICT360 Logo"
                             className="w-48 h-48 sm:w-56 sm:h-56 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
-                        ) : (
+                        )}
+                        {board === 'CBSE' && (
+                          <img 
+                            src="/cbse-logo.png" 
+                            alt="CBSE Logo"
+                            className="w-40 h-40 sm:w-48 sm:h-48 object-contain group-hover:scale-110"
+                            style={{ transition: 'transform 0.3s ease' }}
+                          />
+                        )}
+                        {board === 'CAMBRIDGE' && (
+                          <img 
+                            src="/cambridge-logo.png" 
+                            alt="Cambridge Logo"
+                            className="w-40 h-40 sm:w-48 sm:h-48 object-contain group-hover:scale-110"
+                            style={{ transition: 'transform 0.3s ease' }}
+                          />
+                        )}
+                        {board === 'STATE BOARD' && (
+                          <img 
+                            src="/state-logo.png" 
+                            alt="State Board Logo"
+                            className="w-full h-40 sm:h-48 object-contain group-hover:scale-110 px-4"
+                            style={{ transition: 'transform 0.3s ease' }}
+                          />
+                        )}
+                        {!['CBSE', 'CAMBRIDGE', 'STATE BOARD', 'ICT360'].includes(board) && (
                           <div 
                             className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110"
                             style={{ 
@@ -147,27 +172,7 @@ const BoardSelection = () => {
                               transition: 'transform 0.3s ease'
                             }}
                           >
-                            {board === 'CBSE' && (
-                              <div className="text-center">
-                                <div className="text-4xl sm:text-5xl font-bold text-white mb-2">CBSE</div>
-                                <div className="text-xs text-white/80">Board Logo</div>
-                              </div>
-                            )}
-                            {board === 'CAMBRIDGE' && (
-                              <div className="text-center">
-                                <div className="text-3xl sm:text-4xl font-bold text-white mb-2">CAMBRIDGE</div>
-                                <div className="text-xs text-white/80">Board Logo</div>
-                              </div>
-                            )}
-                            {board === 'STATE BOARD' && (
-                              <div className="text-center">
-                                <div className="text-4xl sm:text-5xl font-bold text-white mb-2">STATE</div>
-                                <div className="text-xs text-white/80">Board Logo</div>
-                              </div>
-                            )}
-                            {!['CBSE', 'CAMBRIDGE', 'STATE BOARD', 'ICT360'].includes(board) && (
-                              <GraduationCap className="h-20 w-20 sm:h-24 sm:w-24 text-white" />
-                            )}
+                            <GraduationCap className="h-20 w-20 sm:h-24 sm:w-24 text-white" />
                           </div>
                         )}
                       </div>
