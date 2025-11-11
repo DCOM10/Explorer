@@ -370,17 +370,46 @@ const CurriculumPage = () => {
       <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-md h-16 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex items-center justify-between h-full">
-            {/* Left side - Back button */}
+            {/* Left side - Hamburger and Board name */}
             <div className="flex items-center gap-3">
-              <Button
-                data-testid="back-to-boards-btn"
-                variant="ghost"
-                onClick={() => navigate('/')}
-                className="gap-2 hover:bg-blue-50 rounded-lg px-3 py-2"
-              >
-                <ArrowLeft className="h-5 w-5" />
-                <span className="hidden sm:inline">Back</span>
-              </Button>
+              {/* Hamburger Menu */}
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="hover:bg-slate-100" data-testid="hamburger-menu-btn">
+                    <Menu className="h-6 w-6" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-64">
+                  <SheetHeader>
+                    <SheetTitle>Menu</SheetTitle>
+                  </SheetHeader>
+                  <div className="flex flex-col gap-2 mt-6">
+                    <Button 
+                      variant="ghost" 
+                      className="justify-start gap-3 text-base py-6"
+                      onClick={() => navigate('/')}
+                      data-testid="menu-home-btn"
+                    >
+                      <Home className="h-5 w-5" />
+                      Home
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      className="justify-start gap-3 text-base py-6"
+                      onClick={() => toast.info("Book Demo feature coming soon!")}
+                      data-testid="menu-book-demo-btn"
+                    >
+                      <Calendar className="h-5 w-5" />
+                      Book Demo
+                    </Button>
+                  </div>
+                </SheetContent>
+              </Sheet>
+
+              {/* Board name */}
+              <div>
+                <h1 className="text-lg font-bold text-slate-800">{boardParam} Curriculum</h1>
+              </div>
             </div>
             
             {/* Center - Logo */}
@@ -393,36 +422,28 @@ const CurriculumPage = () => {
               <p className="text-xs text-slate-600 font-medium">TechED Ecosystem</p>
             </div>
             
-            {/* Right side - Board name */}
-            <div className="flex items-center gap-2">
-              <div className="text-right">
-                <h1 className="text-lg font-bold text-slate-800">{boardParam}</h1>
-                <p className="text-xs text-slate-600">Curriculum</p>
-              </div>
+            {/* Right side - Search */}
+            <div className="relative w-64">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Input
+                data-testid="search-input"
+                type="text"
+                placeholder="Search..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10 pr-4 py-2 border-slate-200 focus:ring-2 focus:ring-blue-500 rounded-lg w-full"
+              />
             </div>
-
           </div>
         </div>
       </nav>
 
-      {/* Search and Filters Section */}
-      <div className="bg-white border-b border-slate-200 shadow-sm pt-16">
+      {/* Filters Section */}
+      <div className="bg-white border-b border-slate-200 shadow-sm pt-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col gap-4">
-            {/* Search Bar */}
-            <div className="flex justify-center">
-              <div className="relative w-full max-w-md">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <Input
-                  data-testid="search-input"
-                  type="text"
-                  placeholder="Search curriculum..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-4 py-2 border-slate-200 focus:ring-2 focus:ring-blue-500 rounded-lg w-full"
-                />
-              </div>
-            </div>
+            {/* Back button and Grade Tabs */}
+            <div className="flex items-center gap-4">
 
             {/* Grade Tabs */}
             <div className="overflow-x-auto scrollbar-hide">
