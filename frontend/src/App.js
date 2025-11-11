@@ -635,9 +635,9 @@ const CurriculumPage = () => {
             </div>
           ) : curriculum.length === 0 ? (
             <div className="text-center py-16 sm:py-20">
-              <BookOpen className="h-16 w-16 sm:h-20 sm:w-20 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl sm:text-2xl font-semibold text-slate-700 mb-2">No curriculum found</h3>
-              <p className="text-base sm:text-lg text-slate-500">Try adjusting your filters or search term</p>
+              <BookOpen className="h-16 w-16 sm:h-20 sm:w-20 text-white/50 mx-auto mb-4" />
+              <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">No curriculum found</h3>
+              <p className="text-base sm:text-lg text-white/80">Try adjusting your filters or search term</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
