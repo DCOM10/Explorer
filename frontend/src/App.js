@@ -94,8 +94,8 @@ const BoardSelection = () => {
               {/* Hamburger Menu */}
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="hover:bg-slate-100" data-testid="hamburger-menu-btn">
-                    <Menu className="h-6 w-6" />
+                  <Button variant="ghost" size="icon" className="hover:bg-white/10" data-testid="hamburger-menu-btn">
+                    <Menu className="h-6 w-6 text-white" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-64">
@@ -396,8 +396,8 @@ const CurriculumPage = () => {
               {/* Hamburger Menu */}
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="hover:bg-slate-100" data-testid="hamburger-menu-btn">
-                    <Menu className="h-6 w-6" />
+                  <Button variant="ghost" size="icon" className="hover:bg-white/10" data-testid="hamburger-menu-btn">
+                    <Menu className="h-6 w-6 text-white" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-64">
