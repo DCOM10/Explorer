@@ -771,6 +771,7 @@ const CurriculumPage = () => {
       </Dialog>
 
       <Toaster position="top-right" />
+      </div>
     </div>
   );
 };
