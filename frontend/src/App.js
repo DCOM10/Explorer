@@ -417,7 +417,11 @@ const CurriculumPage = () => {
             </div>
             
             {/* Center - Logo */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-xl px-6 py-3 flex flex-col items-center top-0">
+            <div 
+              onClick={() => navigate('/')}
+              className="absolute left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-xl px-6 py-3 flex flex-col items-center top-0 cursor-pointer hover:shadow-2xl transition-shadow"
+              data-testid="navbar-logo-btn"
+            >
               <img 
                 src="/ict360-logo.png" 
                 alt="ICT360" 
