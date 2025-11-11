@@ -36,10 +36,11 @@ class Curriculum(BaseModel):
     concepts: List[str]
     sessions: int
     thumbnail: str
-    grade: str  # e.g., "Grade 6", "Grade 7-8"
-    module: str  # e.g., "Module 1", "Module 2"
+    grade: str  # e.g., "Grade1", "Grade2"
+    module: str  # e.g., "Computer Fundamentals", "Programming"
     tool: str  # e.g., "Scratch", "Python", "HTML/CSS"
-    board: str  # e.g., "CBSE", "ICSE", "IB"
+    board: str  # e.g., "CBSE", "STATE", "CAMBRIDGE", "ICT360"
+    type: str  # e.g., "Lesson", "Project"
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
