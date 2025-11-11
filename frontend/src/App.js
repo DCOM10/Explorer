@@ -82,23 +82,21 @@ const BoardSelection = () => {
 
       {/* Content */}
       <div className="relative z-10">
-        {/* Header with Logo */}
-        <header className="pt-4 pb-3">
-          <div className="max-w-7xl mx-auto px-4">
+        {/* Navbar */}
+        <nav className="bg-white shadow-md">
+          <div className="max-w-7xl mx-auto px-4 py-3">
             <div className="flex justify-center">
-              <div className="bg-white rounded-lg px-6 py-3 shadow-xl flex items-center gap-3">
+              <div className="flex flex-col items-center">
                 <img 
                   src="/ict360-logo.png" 
                   alt="ICT360" 
-                  className="h-10 w-auto object-contain"
+                  className="h-12 w-auto object-contain mb-1"
                 />
-                <div>
-                  <p className="text-xs text-slate-600">TechED Ecosystem</p>
-                </div>
+                <p className="text-xs text-slate-600 font-medium">TechED Ecosystem</p>
               </div>
             </div>
           </div>
-        </header>
+        </nav>
 
         {/* Main Content */}
         <main className="max-w-5xl mx-auto px-4 py-4">
