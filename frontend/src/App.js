@@ -670,11 +670,11 @@ const CurriculumPage = () => {
                     willChange: 'transform, box-shadow'
                   }}
                 >
-                  <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100 flex-shrink-0">
+                  <div className="relative h-40 overflow-hidden bg-white p-2 flex-shrink-0">
                     <img
                       src={getPlaceholderImage(item.id)}
                       alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-110"
+                      className="w-full h-full object-cover rounded group-hover:scale-105"
                       style={{ transition: 'transform 0.5s ease' }}
                       onError={(e) => {
                         e.target.style.backgroundColor = '#3b82f6';
