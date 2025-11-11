@@ -122,15 +122,50 @@ curl -X POST http://localhost:8001/api/seed-data
 - ICSE (Indian Certificate of Secondary Education)
 - IB (International Baccalaureate)
 
+## Data Import
+
+The application includes a data import script to load curriculum from Excel files:
+
+### Importing from Excel
+
+1. Place your Excel file in `/tmp/curriculum_data.xlsx`
+2. Run the import script:
+```bash
+cd /app/backend
+python import_curriculum.py
+```
+
+### Excel File Format
+
+Required columns:
+- **Project Name**: Name of the curriculum item
+- **Module**: Category (e.g., Computer Fundamentals, Programming)
+- **Grade**: Grade level (will be formatted as "Grade X")
+- **Type**: Type of content (Lesson, Project, etc.)
+- **Sessions**: Number of sessions (numeric)
+- **Tool/ Software**: Tools used
+- **Concept Covered / Topics**: Comma-separated concepts
+- **Thumbnail Link**: Image URL for the thumbnail
+- **Club name**: Additional categorization
+- **CBSE (Grade alignment)**: Grade alignment for CBSE board
+
+### Current Data
+
+- **746 curriculum items** loaded from ICT360
+- Covering grades 1-12
+- Multiple modules including Computer Fundamentals, Programming, AI/ML, Game Development, etc.
+- Various tools: Scratch, Python, HTML/CSS, JavaScript, Arduino, and more
+
 ## Future Enhancements
 
 - User authentication and personalized learning paths
 - Progress tracking for students
-- Admin panel for curriculum management
+- Admin panel for curriculum management with UI
 - Export curriculum to PDF
 - Integration with learning management systems
 - Multi-language support
 - Offline mode with PWA
+- Batch upload interface for Excel files
 
 ## License
 
