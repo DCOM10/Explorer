@@ -86,8 +86,43 @@ const BoardSelection = () => {
         {/* Navbar */}
         <nav className="bg-white shadow-md h-16 relative">
           <div className="max-w-7xl mx-auto px-4 h-full">
-            <div className="flex justify-center items-center h-full">
-              <div className="bg-white rounded-lg shadow-xl px-6 py-3 flex flex-col items-center absolute top-0 transform translate-y-0">
+            <div className="flex items-center justify-between h-full">
+              {/* Hamburger Menu */}
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="hover:bg-slate-100" data-testid="hamburger-menu-btn">
+                    <Menu className="h-6 w-6" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-64">
+                  <SheetHeader>
+                    <SheetTitle>Menu</SheetTitle>
+                  </SheetHeader>
+                  <div className="flex flex-col gap-2 mt-6">
+                    <Button 
+                      variant="ghost" 
+                      className="justify-start gap-3 text-base py-6"
+                      onClick={() => navigate('/')}
+                      data-testid="menu-home-btn"
+                    >
+                      <Home className="h-5 w-5" />
+                      Home
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      className="justify-start gap-3 text-base py-6"
+                      onClick={() => toast.info("Book Demo feature coming soon!")}
+                      data-testid="menu-book-demo-btn"
+                    >
+                      <Calendar className="h-5 w-5" />
+                      Book Demo
+                    </Button>
+                  </div>
+                </SheetContent>
+              </Sheet>
+
+              {/* Center Logo */}
+              <div className="absolute left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-xl px-6 py-3 flex flex-col items-center top-0">
                 <img 
                   src="/ict360-logo.png" 
                   alt="ICT360" 
@@ -95,6 +130,9 @@ const BoardSelection = () => {
                 />
                 <p className="text-xs text-slate-600 font-medium">TechED Ecosystem</p>
               </div>
+
+              {/* Right side spacer */}
+              <div className="w-10"></div>
             </div>
           </div>
         </nav>
