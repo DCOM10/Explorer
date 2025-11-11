@@ -547,14 +547,14 @@ const CurriculumPage = () => {
                   key={item.id}
                   data-testid={`curriculum-card-${item.id}`}
                   onClick={() => setSelectedCurriculum(item)}
-                  className="overflow-hidden cursor-pointer hover:shadow-2xl border-slate-200 rounded-xl bg-white group"
+                  className="overflow-hidden cursor-pointer hover:shadow-xl border-slate-200 rounded-lg bg-white group"
                   style={{
                     transform: 'translateZ(0)',
                     backfaceVisibility: 'hidden',
                     willChange: 'transform, box-shadow'
                   }}
                 >
-                  <div className="relative h-48 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
+                  <div className="relative h-32 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
                     <img
                       src={item.thumbnail}
                       alt={item.name}
@@ -564,8 +564,8 @@ const CurriculumPage = () => {
                         e.target.style.display = 'none';
                       }}
                     />
-                    <div className="absolute top-3 right-3 flex gap-2">
-                      <Badge className={`shadow-lg px-3 py-1 rounded-full text-sm ${
+                    <div className="absolute top-1.5 right-1.5 flex gap-1">
+                      <Badge className={`shadow-md px-2 py-0.5 rounded-full text-xs ${
                         item.type === 'Project' 
                           ? 'bg-green-600 text-white' 
                           : 'bg-blue-600 text-white'
@@ -573,33 +573,33 @@ const CurriculumPage = () => {
                         {item.type}
                       </Badge>
                     </div>
-                    <div className="absolute top-3 left-3">
-                      <Badge className="bg-slate-800 text-white shadow-lg px-3 py-1 rounded-full text-sm">
+                    <div className="absolute top-1.5 left-1.5">
+                      <Badge className="bg-slate-800 text-white shadow-md px-2 py-0.5 rounded-full text-xs">
                         {item.grade}
                       </Badge>
                     </div>
                   </div>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg sm:text-xl line-clamp-2 text-slate-800">{item.name}</CardTitle>
-                    <CardDescription className="line-clamp-2 text-slate-600 text-base">{item.description}</CardDescription>
+                  <CardHeader className="pb-2 pt-2 px-2">
+                    <CardTitle className="text-xs line-clamp-2 text-slate-800">{item.name}</CardTitle>
+                    <CardDescription className="line-clamp-1 text-slate-600 text-xs">{item.description}</CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-3">
-                    <div className="flex items-center gap-2 text-slate-600">
-                      <Clock className="h-4 w-4" />
-                      <span className="text-sm sm:text-base">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
+                  <CardContent className="space-y-1.5 px-2 pb-2">
+                    <div className="flex items-center gap-1 text-slate-600">
+                      <Clock className="h-3 w-3" />
+                      <span className="text-xs">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="outline" className="text-xs sm:text-sm border-blue-300 text-blue-700 rounded-md px-2 py-1">
+                    <div className="flex flex-wrap gap-1">
+                      <Badge variant="outline" className="text-xs border-blue-300 text-blue-700 rounded-sm px-1.5 py-0.5">
                         {item.tool}
                       </Badge>
-                      <Badge variant="outline" className="text-xs sm:text-sm border-indigo-300 text-indigo-700 rounded-md px-2 py-1">
+                      <Badge variant="outline" className="text-xs border-indigo-300 text-indigo-700 rounded-sm px-1.5 py-0.5">
                         {item.module}
                       </Badge>
                     </div>
-                    <div className="pt-2">
+                    <div className="pt-1">
                       <Button
                         data-testid={`view-details-btn-${item.id}`}
-                        className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-lg py-2 sm:py-3 text-base shadow-md"
+                        className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-md py-1.5 text-xs shadow-sm"
                         style={{ transition: 'background-color 0.3s ease' }}
                       >
                         View Details
