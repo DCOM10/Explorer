@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Search, Filter, BookOpen, Clock, Tag, GraduationCap, Wrench, ClipboardList, ArrowLeft, Layers } from "lucide-react";
+import { Search, BookOpen, Clock, ArrowLeft, Layers, X, Wrench, ClipboardList } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -127,32 +126,42 @@ const BoardSelection = () => {
   );
 };
 
-// Curriculum Page with Grade Tabs
+// Curriculum Page with Grade Tabs and Sidebar Filters
 const CurriculumPage = () => {
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const boardParam = searchParams.get('board');
   
   const [curriculum, setCurriculum] = useState([]);
-  const [filters, setFilters] = useState({ grades: [], modules: [], tools: [] });
+  const [allGrades, setAllGrades] = useState([]);
   const [selectedGrade, setSelectedGrade] = useState("");
   const [selectedModule, setSelectedModule] = useState("");
   const [selectedTool, setSelectedTool] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [selectedCurriculum, setSelectedCurriculum] = useState(null);
+  const [activeFilterType, setActiveFilterType] = useState(null); // 'module' or 'tool'
+  const [gradeModules, setGradeModules] = useState([]);
+  const [gradeTools, setGradeTools] = useState([]);
 
   useEffect(() => {
-    fetchFilters();
+    fetchGrades();
   }, []);
+
+  useEffect(() => {
+    if (selectedGrade) {
+      fetchGradeSpecificFilters();
+      fetchCurriculum();
+    }
+  }, [boardParam, selectedGrade]);
 
   useEffect(() => {
     if (selectedGrade) {
       fetchCurriculum();
     }
-  }, [boardParam, selectedGrade, selectedModule, selectedTool, searchTerm]);
+  }, [selectedModule, selectedTool, searchTerm]);
 
-  const fetchFilters = async () => {
+  const fetchGrades = async () => {
     try {
       const response = await axios.get(`${API}/filters`);
       const sortedGrades = response.data.grades.sort((a, b) => {
@@ -160,18 +169,35 @@ const CurriculumPage = () => {
         const numB = parseInt(b.replace('Grade', ''));
         return numA - numB;
       });
-      setFilters({
-        grades: sortedGrades,
-        modules: response.data.modules,
-        tools: response.data.tools
-      });
+      setAllGrades(sortedGrades);
       // Set Grade 1 as default
       if (sortedGrades.length > 0) {
         setSelectedGrade(sortedGrades[0]);
       }
     } catch (error) {
-      console.error("Error fetching filters:", error);
-      toast.error("Failed to load filters");
+      console.error("Error fetching grades:", error);
+      toast.error("Failed to load grades");
+    }
+  };
+
+  const fetchGradeSpecificFilters = async () => {
+    try {
+      // Fetch curriculum for the specific grade and board to get available modules and tools
+      const params = new URLSearchParams();
+      if (boardParam) params.append("board", boardParam);
+      if (selectedGrade) params.append("grade", selectedGrade);
+
+      const response = await axios.get(`${API}/curriculum?${params.toString()}`);
+      const items = response.data;
+
+      // Extract unique modules and tools for this grade
+      const modules = [...new Set(items.map(item => item.module))].sort();
+      const tools = [...new Set(items.map(item => item.tool))].sort();
+
+      setGradeModules(modules);
+      setGradeTools(tools);
+    } catch (error) {
+      console.error("Error fetching grade-specific filters:", error);
     }
   };
 
@@ -197,6 +223,32 @@ const CurriculumPage = () => {
 
   const handleGradeChange = (grade) => {
     setSelectedGrade(grade);
+    // Reset filters when grade changes
+    setSelectedModule("");
+    setSelectedTool("");
+    setActiveFilterType(null);
+  };
+
+  const toggleFilterType = (type) => {
+    if (activeFilterType === type) {
+      setActiveFilterType(null);
+    } else {
+      setActiveFilterType(type);
+      // Clear the other filter
+      if (type === 'module') {
+        setSelectedTool("");
+      } else {
+        setSelectedModule("");
+      }
+    }
+  };
+
+  const handleModuleClick = (module) => {
+    setSelectedModule(module === selectedModule ? "" : module);
+  };
+
+  const handleToolClick = (tool) => {
+    setSelectedTool(tool === selectedTool ? "" : tool);
   };
 
   return (
@@ -261,7 +313,7 @@ const CurriculumPage = () => {
             <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
               <Tabs value={selectedGrade} onValueChange={handleGradeChange} className="w-full">
                 <TabsList className="inline-flex h-12 items-center justify-start rounded-lg bg-slate-100 p-1 gap-1">
-                  {filters.grades.map((grade) => (
+                  {allGrades.map((grade) => (
                     <TabsTrigger
                       key={grade}
                       value={grade}
@@ -275,42 +327,29 @@ const CurriculumPage = () => {
               </Tabs>
             </div>
 
-            {/* Filters - Module and Tool */}
+            {/* Filter Buttons */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <Filter className="h-4 w-4" />
-                Filters:
-              </div>
-              
-              <Select
-                value={selectedModule || "all"}
-                onValueChange={(value) => setSelectedModule(value === "all" ? "" : value)}
+              <Button
+                data-testid="module-filter-btn"
+                variant={activeFilterType === 'module' ? 'default' : 'outline'}
+                onClick={() => toggleFilterType('module')}
+                className={`gap-2 rounded-lg px-4 py-2 ${activeFilterType === 'module' ? 'bg-blue-600 text-white' : 'border-slate-300 hover:bg-blue-50'}`}
               >
-                <SelectTrigger data-testid="module-filter" className="w-48 rounded-lg">
-                  <SelectValue placeholder="All Modules" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Modules</SelectItem>
-                  {filters.modules.map(module => (
-                    <SelectItem key={module} value={module}>{module}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <ClipboardList className="h-4 w-4" />
+                Modules
+                {selectedModule && <Badge className="ml-2 bg-white text-blue-600 rounded-full px-2">1</Badge>}
+              </Button>
 
-              <Select
-                value={selectedTool || "all"}
-                onValueChange={(value) => setSelectedTool(value === "all" ? "" : value)}
+              <Button
+                data-testid="tool-filter-btn"
+                variant={activeFilterType === 'tool' ? 'default' : 'outline'}
+                onClick={() => toggleFilterType('tool')}
+                className={`gap-2 rounded-lg px-4 py-2 ${activeFilterType === 'tool' ? 'bg-blue-600 text-white' : 'border-slate-300 hover:bg-blue-50'}`}
               >
-                <SelectTrigger data-testid="tool-filter" className="w-48 rounded-lg">
-                  <SelectValue placeholder="All Tools" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Tools</SelectItem>
-                  {filters.tools.map(tool => (
-                    <SelectItem key={tool} value={tool}>{tool}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <Wrench className="h-4 w-4" />
+                Tools
+                {selectedTool && <Badge className="ml-2 bg-white text-blue-600 rounded-full px-2">1</Badge>}
+              </Button>
 
               {(selectedModule || selectedTool) && (
                 <Button
@@ -319,6 +358,7 @@ const CurriculumPage = () => {
                   onClick={() => {
                     setSelectedModule("");
                     setSelectedTool("");
+                    setActiveFilterType(null);
                   }}
                   className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg"
                 >
@@ -330,90 +370,169 @@ const CurriculumPage = () => {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {/* Results Count */}
-        <div className="mb-4 sm:mb-6">
-          <p className="text-base sm:text-lg text-slate-600">
-            {loading ? "Loading..." : `${curriculum.length} ${boardParam?.toLowerCase()}${curriculum.length === 1 ? '' : 's'} found in ${selectedGrade}`}
-          </p>
-        </div>
+      {/* Main Content with Sidebar */}
+      <div className="flex">
+        {/* Sidebar Filter */}
+        {activeFilterType && (
+          <aside className="w-64 lg:w-80 bg-white border-r border-slate-200 sticky top-[280px] sm:top-[260px] h-[calc(100vh-280px)] sm:h-[calc(100vh-260px)] overflow-y-auto shadow-lg z-30">
+            <div className="p-4">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                  {activeFilterType === 'module' ? (
+                    <><ClipboardList className="h-5 w-5" /> Modules</>
+                  ) : (
+                    <><Wrench className="h-5 w-5" /> Tools</>
+                  )}
+                </h3>
+                <Button
+                  data-testid="close-sidebar-btn"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setActiveFilterType(null)}
+                  className="h-8 w-8 p-0"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
 
-        {/* Curriculum Grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-96 bg-white rounded-xl animate-pulse" />
-            ))}
-          </div>
-        ) : curriculum.length === 0 ? (
-          <div className="text-center py-16 sm:py-20">
-            <BookOpen className="h-16 w-16 sm:h-20 sm:w-20 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl sm:text-2xl font-semibold text-slate-700 mb-2">No curriculum found</h3>
-            <p className="text-base sm:text-lg text-slate-500">Try adjusting your filters or search term</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
-            {curriculum.map((item) => (
-              <Card
-                key={item.id}
-                data-testid={`curriculum-card-${item.id}`}
-                onClick={() => setSelectedCurriculum(item)}
-                className="overflow-hidden cursor-pointer hover:shadow-2xl border-slate-200 rounded-xl bg-white group"
-                style={{
-                  transform: 'translateZ(0)',
-                  backfaceVisibility: 'hidden',
-                  willChange: 'transform, box-shadow'
-                }}
-              >
-                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
-                  <img
-                    src={item.thumbnail}
-                    alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-110"
-                    style={{ transition: 'transform 0.5s ease' }}
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
-                  />
-                  <div className="absolute top-3 right-3 flex gap-2">
-                    <Badge className="bg-blue-600 text-white shadow-lg px-3 py-1 rounded-full text-sm">
-                      {item.grade}
-                    </Badge>
-                  </div>
-                </div>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg sm:text-xl line-clamp-2 text-slate-800">{item.name}</CardTitle>
-                  <CardDescription className="line-clamp-2 text-slate-600 text-base">{item.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center gap-2 text-slate-600">
-                    <Clock className="h-4 w-4" />
-                    <span className="text-sm sm:text-base">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="outline" className="text-xs sm:text-sm border-blue-300 text-blue-700 rounded-md px-2 py-1">
-                      {item.tool}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs sm:text-sm border-indigo-300 text-indigo-700 rounded-md px-2 py-1">
-                      {item.module}
-                    </Badge>
-                  </div>
-                  <div className="pt-2">
-                    <Button
-                      data-testid={`view-details-btn-${item.id}`}
-                      className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-lg py-2 sm:py-3 text-base shadow-md"
-                      style={{ transition: 'background-color 0.3s ease' }}
-                    >
-                      View Details
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+              <p className="text-sm text-slate-500 mb-4">
+                Available in {selectedGrade}
+              </p>
+
+              <div className="space-y-2">
+                {activeFilterType === 'module' ? (
+                  gradeModules.length > 0 ? (
+                    gradeModules.map((module) => (
+                      <button
+                        key={module}
+                        data-testid={`module-item-${module.toLowerCase().replace(/\s+/g, '-')}`}
+                        onClick={() => handleModuleClick(module)}
+                        className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-2 ${
+                          selectedModule === module
+                            ? 'bg-blue-100 border-blue-500 text-blue-700'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                        style={{ transition: 'all 0.2s ease' }}
+                      >
+                        {module}
+                      </button>
+                    ))
+                  ) : (
+                    <p className="text-sm text-slate-400 text-center py-8">No modules available</p>
+                  )
+                ) : (
+                  gradeTools.length > 0 ? (
+                    gradeTools.map((tool) => (
+                      <button
+                        key={tool}
+                        data-testid={`tool-item-${tool.toLowerCase().replace(/\s+/g, '-')}`}
+                        onClick={() => handleToolClick(tool)}
+                        className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-2 ${
+                          selectedTool === tool
+                            ? 'bg-blue-100 border-blue-500 text-blue-700'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                        style={{ transition: 'all 0.2s ease' }}
+                      >
+                        {tool}
+                      </button>
+                    ))
+                  ) : (
+                    <p className="text-sm text-slate-400 text-center py-8">No tools available</p>
+                  )
+                )}
+              </div>
+            </div>
+          </aside>
         )}
-      </main>
+
+        {/* Main Content Area */}
+        <main className={`flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ${activeFilterType ? 'max-w-5xl' : 'max-w-7xl mx-auto'}`}>
+          {/* Results Count */}
+          <div className="mb-4 sm:mb-6">
+            <p className="text-base sm:text-lg text-slate-600">
+              {loading ? "Loading..." : `${curriculum.length} ${boardParam?.toLowerCase()}${curriculum.length === 1 ? '' : 's'} found in ${selectedGrade}`}
+              {selectedModule && ` - ${selectedModule}`}
+              {selectedTool && ` - ${selectedTool}`}
+            </p>
+          </div>
+
+          {/* Curriculum Grid */}
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="h-96 bg-white rounded-xl animate-pulse" />
+              ))}
+            </div>
+          ) : curriculum.length === 0 ? (
+            <div className="text-center py-16 sm:py-20">
+              <BookOpen className="h-16 w-16 sm:h-20 sm:w-20 text-slate-300 mx-auto mb-4" />
+              <h3 className="text-xl sm:text-2xl font-semibold text-slate-700 mb-2">No curriculum found</h3>
+              <p className="text-base sm:text-lg text-slate-500">Try adjusting your filters or search term</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+              {curriculum.map((item) => (
+                <Card
+                  key={item.id}
+                  data-testid={`curriculum-card-${item.id}`}
+                  onClick={() => setSelectedCurriculum(item)}
+                  className="overflow-hidden cursor-pointer hover:shadow-2xl border-slate-200 rounded-xl bg-white group"
+                  style={{
+                    transform: 'translateZ(0)',
+                    backfaceVisibility: 'hidden',
+                    willChange: 'transform, box-shadow'
+                  }}
+                >
+                  <div className="relative h-48 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
+                    <img
+                      src={item.thumbnail}
+                      alt={item.name}
+                      className="w-full h-full object-cover group-hover:scale-110"
+                      style={{ transition: 'transform 0.5s ease' }}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                      }}
+                    />
+                    <div className="absolute top-3 right-3 flex gap-2">
+                      <Badge className="bg-blue-600 text-white shadow-lg px-3 py-1 rounded-full text-sm">
+                        {item.grade}
+                      </Badge>
+                    </div>
+                  </div>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg sm:text-xl line-clamp-2 text-slate-800">{item.name}</CardTitle>
+                    <CardDescription className="line-clamp-2 text-slate-600 text-base">{item.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center gap-2 text-slate-600">
+                      <Clock className="h-4 w-4" />
+                      <span className="text-sm sm:text-base">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="outline" className="text-xs sm:text-sm border-blue-300 text-blue-700 rounded-md px-2 py-1">
+                        {item.tool}
+                      </Badge>
+                      <Badge variant="outline" className="text-xs sm:text-sm border-indigo-300 text-indigo-700 rounded-md px-2 py-1">
+                        {item.module}
+                      </Badge>
+                    </div>
+                    <div className="pt-2">
+                      <Button
+                        data-testid={`view-details-btn-${item.id}`}
+                        className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-lg py-2 sm:py-3 text-base shadow-md"
+                        style={{ transition: 'background-color 0.3s ease' }}
+                      >
+                        View Details
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </main>
+      </div>
 
       {/* Detail Modal */}
       <Dialog open={!!selectedCurriculum} onOpenChange={() => setSelectedCurriculum(null)}>
