@@ -504,7 +504,7 @@ const CurriculumPage = () => {
                 data-testid="module-filter-btn"
                 variant={activeFilterType === 'module' ? 'default' : 'outline'}
                 onClick={() => toggleFilterType('module')}
-                className={`gap-2 rounded-lg px-4 py-2 ${activeFilterType === 'module' ? 'bg-blue-600 text-white' : 'border-slate-300 hover:bg-blue-50'}`}
+                className={`gap-2 rounded-lg px-4 py-2 ${activeFilterType === 'module' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
               >
                 <ClipboardList className="h-4 w-4" />
                 Modules
@@ -514,7 +514,7 @@ const CurriculumPage = () => {
                 data-testid="tool-filter-btn"
                 variant={activeFilterType === 'tool' ? 'default' : 'outline'}
                 onClick={() => toggleFilterType('tool')}
-                className={`gap-2 rounded-lg px-4 py-2 ${activeFilterType === 'tool' ? 'bg-blue-600 text-white' : 'border-slate-300 hover:bg-blue-50'}`}
+                className={`gap-2 rounded-lg px-4 py-2 ${activeFilterType === 'tool' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
               >
                 <Wrench className="h-4 w-4" />
                 Tools
