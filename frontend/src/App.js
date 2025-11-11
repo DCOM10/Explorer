@@ -444,7 +444,7 @@ const CurriculumPage = () => {
             </div>
           </div>
         </div>
-      </nav>
+      </div>
 
       {/* Main Content with Sidebar */}
       <div className="flex">
