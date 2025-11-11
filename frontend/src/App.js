@@ -99,7 +99,7 @@ const BoardSelection = () => {
         </nav>
 
         {/* Main Content */}
-        <main className="max-w-5xl mx-auto px-4 py-4">
+        <main className="max-w-5xl mx-auto px-4 pt-20 pb-8">
           <div className="text-center mb-6">
             <div className="bg-[#1e40af] rounded-xl px-4 py-2 inline-block shadow-lg">
               <h2 className="text-base lg:text-lg font-medium text-white">
