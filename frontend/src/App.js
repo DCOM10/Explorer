@@ -555,14 +555,14 @@ const CurriculumPage = () => {
                   key={item.id}
                   data-testid={`curriculum-card-${item.id}`}
                   onClick={() => setSelectedCurriculum(item)}
-                  className="overflow-hidden cursor-pointer hover:shadow-xl border-slate-200 rounded-lg bg-white group"
+                  className="overflow-hidden cursor-pointer hover:shadow-xl border-slate-200 rounded-lg bg-white group flex flex-col"
                   style={{
                     transform: 'translateZ(0)',
                     backfaceVisibility: 'hidden',
                     willChange: 'transform, box-shadow'
                   }}
                 >
-                  <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
+                  <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100 flex-shrink-0">
                     <img
                       src={item.thumbnail}
                       alt={item.name}
