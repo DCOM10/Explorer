@@ -4,9 +4,13 @@ A responsive web application for exploring ICT (Information and Communication Te
 
 ## Features
 
-- **Responsive Design**: Optimized for 4K touchscreens, tablets, and smartphones
-- **Advanced Filtering**: Filter by Grade, Module, Tool, and Board
+- **Board Selection Landing Page**: Choose between Lessons and Projects
+- **Horizontal Grade Navigation**: Scrollable grade tabs (Grade 1-12) with Grade 1 as default
+- **Grade-Specific Filtering**: Sidebar filters showing only modules/tools available in selected grade
+- **Interactive Sidebar**: Click Module or Tool buttons to open vertical filter sidebar
+- **Real-time Filtering**: Click any module/tool in sidebar to instantly filter curriculum
 - **Search Functionality**: Search across curriculum names, descriptions, and concepts
+- **Responsive Design**: Optimized for 4K touchscreens, tablets, and smartphones
 - **Detailed View**: View comprehensive curriculum information with concepts covered
 - **Modern UI**: Clean, professional interface with smooth animations
 - **Fast Performance**: Optimized MongoDB queries and efficient React rendering
