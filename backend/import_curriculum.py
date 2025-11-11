@@ -54,46 +54,81 @@ async def import_curriculum_data():
                 if not thumbnail or thumbnail == 'nan':
                     thumbnail = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400"
                 
-                # Extract grade information
-                grade_val = str(row.get('Grade', '')).strip()
-                if not grade_val or grade_val == 'nan':
-                    # Try extracting from CBSE or other board alignment columns
-                    cbse_grade = row.get('CBSE (Grade alignment)', '')
-                    if pd.notna(cbse_grade):
-                        grade_val = f"Grade {int(cbse_grade)}"
-                    else:
-                        grade_val = "Grade 1"
-                elif not grade_val.startswith('Grade'):
-                    grade_val = f"Grade {grade_val}"
-                
-                # Extract board/club information
-                board_val = str(row.get('Club name ', 'CBSE')).strip()
-                if not board_val or board_val == 'nan':
-                    board_val = "CBSE"
-                    
-                # Extract type as secondary category
+                # Extract type (Lesson/Project)
                 type_val = str(row.get('Type', 'Lesson')).strip()
-                if type_val and type_val != 'nan':
-                    board_val = type_val  # Use Type as board for better categorization
+                if not type_val or type_val == 'nan':
+                    type_val = "Lesson"
                 
-                # Build curriculum item
-                item = {
-                    "id": str(uuid.uuid4()),
-                    "name": str(row.get('Project Name', f'Project {idx+1}')).strip(),
-                    "description": str(row.get('Concept Covered / Topics', 'ICT Curriculum Project')).strip()[:200],
-                    "concepts": concepts[:5] if len(concepts) > 5 else concepts,  # Limit to 5 concepts
-                    "sessions": sessions,
-                    "thumbnail": thumbnail,
-                    "grade": grade_val,
-                    "module": str(row.get('Module', 'General')).strip(),
-                    "tool": str(row.get('Tool/ Software', 'Various Tools')).strip(),
-                    "board": board_val,
-                    "created_at": datetime.now(timezone.utc).isoformat(),
-                    "updated_at": datetime.now(timezone.utc).isoformat()
-                }
+                # Extract board alignment information from columns L, M, N, O
+                # These columns contain the grade alignment for each board
+                boards = []
+                grade_alignments = {}
                 
-                # Only add if we have a valid project name
-                if item['name'] and item['name'] != 'nan' and len(item['name']) > 2:
+                cbse_grade = row.get('CBSE (Grade alignment)', '')
+                if pd.notna(cbse_grade) and cbse_grade != '':
+                    try:
+                        grade_num = int(float(cbse_grade))
+                        boards.append('CBSE')
+                        grade_alignments['CBSE'] = f"Grade{grade_num}"
+                    except:
+                        pass
+                
+                state_grade = row.get('STATE (Grade alignment)', '')
+                if pd.notna(state_grade) and state_grade != '':
+                    try:
+                        grade_num = int(float(state_grade))
+                        boards.append('STATE')
+                        grade_alignments['STATE'] = f"Grade{grade_num}"
+                    except:
+                        pass
+                
+                cambridge_grade = row.get('CAMBRIDGE (Grade alignment)', '')
+                if pd.notna(cambridge_grade) and cambridge_grade != '':
+                    try:
+                        grade_num = int(float(cambridge_grade))
+                        boards.append('CAMBRIDGE')
+                        grade_alignments['CAMBRIDGE'] = f"Grade{grade_num}"
+                    except:
+                        pass
+                
+                ict360_grade = row.get('ICT360 (Grade alignment)', '')
+                if pd.notna(ict360_grade) and ict360_grade != '':
+                    try:
+                        grade_num = int(float(ict360_grade))
+                        boards.append('ICT360')
+                        grade_alignments['ICT360'] = f"Grade{grade_num}"
+                    except:
+                        pass
+                
+                # If no boards found, skip this item
+                if not boards:
+                    continue
+                
+                # Get project name
+                project_name = str(row.get('Project Name', '')).strip()
+                if not project_name or project_name == 'nan' or len(project_name) <= 2:
+                    continue
+                
+                # Create one item per board alignment
+                for board in boards:
+                    grade_val = grade_alignments[board]
+                    
+                    item = {
+                        "id": str(uuid.uuid4()),
+                        "name": project_name,
+                        "description": str(row.get('Concept Covered / Topics', 'ICT Curriculum Project')).strip()[:200],
+                        "concepts": concepts[:5] if len(concepts) > 5 else concepts,
+                        "sessions": sessions,
+                        "thumbnail": thumbnail,
+                        "grade": grade_val,
+                        "module": str(row.get('Module', 'General')).strip(),
+                        "tool": str(row.get('Tool/ Software', 'Various Tools')).strip(),
+                        "board": board,
+                        "type": type_val,  # Lesson or Project
+                        "created_at": datetime.now(timezone.utc).isoformat(),
+                        "updated_at": datetime.now(timezone.utc).isoformat()
+                    }
+                    
                     curriculum_items.append(item)
                     
             except Exception as e:
