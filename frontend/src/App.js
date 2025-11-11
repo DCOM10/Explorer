@@ -328,33 +328,39 @@ const CurriculumPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
       {/* Navbar */}
-      <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-          <div className="flex flex-col gap-4">
-            {/* Top row */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <Button
-                  data-testid="back-to-boards-btn"
-                  variant="ghost"
-                  onClick={() => navigate('/')}
-                  className="gap-2 hover:bg-blue-50 rounded-lg px-3 py-2"
-                >
-                  <ArrowLeft className="h-5 w-5" />
-                  <span className="hidden sm:inline">Back</span>
-                </Button>
-                <div className="flex items-center gap-3">
-                  <img 
-                    src="/ict360-logo.png" 
-                    alt="ICT360" 
-                    className="h-10 w-auto object-contain"
-                  />
-                  <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-slate-800">{boardParam}</h1>
-                    <p className="text-sm text-slate-600">ICT360 Curriculum</p>
-                  </div>
-                </div>
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-md h-16 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+          <div className="flex items-center justify-between h-full">
+            {/* Left side - Back button */}
+            <div className="flex items-center gap-3">
+              <Button
+                data-testid="back-to-boards-btn"
+                variant="ghost"
+                onClick={() => navigate('/')}
+                className="gap-2 hover:bg-blue-50 rounded-lg px-3 py-2"
+              >
+                <ArrowLeft className="h-5 w-5" />
+                <span className="hidden sm:inline">Back</span>
+              </Button>
+            </div>
+            
+            {/* Center - Logo */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-xl px-6 py-3 flex flex-col items-center top-0">
+              <img 
+                src="/ict360-logo.png" 
+                alt="ICT360" 
+                className="h-12 w-auto object-contain mb-1"
+              />
+              <p className="text-xs text-slate-600 font-medium">TechED Ecosystem</p>
+            </div>
+            
+            {/* Right side - Board name */}
+            <div className="flex items-center gap-2">
+              <div className="text-right">
+                <h1 className="text-lg font-bold text-slate-800">{boardParam}</h1>
+                <p className="text-xs text-slate-600">Curriculum</p>
               </div>
+            </div>
 
               {/* Search Bar */}
               <div className="relative w-full max-w-xs hidden md:block">
