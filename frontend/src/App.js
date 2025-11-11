@@ -471,9 +471,6 @@ const CurriculumPage = () => {
                 </TabsList>
               </Tabs>
             </div>
-                </TabsList>
-              </Tabs>
-            </div>
 
             {/* Filter Buttons */}
             <div className="flex flex-wrap items-center gap-3">
