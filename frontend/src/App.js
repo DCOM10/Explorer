@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Search, BookOpen, Clock, ArrowLeft, Layers, X, Wrench, ClipboardList, GraduationCap } from "lucide-react";
+import { Search, Filter, BookOpen, Clock, ArrowLeft, Layers, X, Wrench, ClipboardList, GraduationCap, Menu, Home, Calendar } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
