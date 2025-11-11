@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,35 +8,167 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Search, Filter, BookOpen, Clock, Tag, GraduationCap, Wrench, ClipboardList } from "lucide-react";
+import { Search, Filter, BookOpen, Clock, Tag, GraduationCap, Wrench, ClipboardList, ArrowLeft, Layers } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
+// Board Selection Page
+const BoardSelection = () => {
+  const navigate = useNavigate();
+  const [boards, setBoards] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchBoards();
+  }, []);
+
+  const fetchBoards = async () => {
+    try {
+      const response = await axios.get(`${API}/filters`);
+      setBoards(response.data.boards);
+    } catch (error) {
+      console.error("Error fetching boards:", error);
+      toast.error("Failed to load boards");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const boardIcons = {
+    "Lesson": "📚",
+    "Project": "🚀",
+    "default": "📖"
+  };
+
+  const boardDescriptions = {
+    "Lesson": "Structured learning modules with step-by-step concepts and guided instruction",
+    "Project": "Hands-on projects where students build real-world applications and creative works",
+    "default": "Explore curriculum content"
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
+      {/* Header */}
+      <header className="bg-white/80 backdrop-blur-md border-b border-blue-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div className="flex items-center gap-3">
+            <div className="p-3 sm:p-4 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
+              <BookOpen className="h-8 w-8 sm:h-10 sm:w-10 text-white" />
+            </div>
+            <div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">ICT360</h1>
+              <p className="text-base sm:text-lg text-slate-600">Curriculum Explorer</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 mb-4">
+            Choose Your Learning Path
+          </h2>
+          <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
+            Select the type of content you'd like to explore
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {[...Array(2)].map((_, i) => (
+              <div key={i} className="h-80 bg-white rounded-2xl animate-pulse" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {boards.map((board) => (
+              <Card
+                key={board}
+                data-testid={`board-card-${board.toLowerCase()}`}
+                onClick={() => navigate(`/curriculum?board=${encodeURIComponent(board)}`)}
+                className="cursor-pointer hover:shadow-2xl border-2 border-slate-200 rounded-2xl bg-white p-6 sm:p-8 group"
+                style={{
+                  transform: 'translateZ(0)',
+                  backfaceVisibility: 'hidden',
+                  willChange: 'transform, box-shadow'
+                }}
+              >
+                <CardHeader className="text-center pb-6">
+                  <div className="text-7xl sm:text-8xl mb-6 group-hover:scale-110" style={{ transition: 'transform 0.3s ease' }}>
+                    {boardIcons[board] || boardIcons.default}
+                  </div>
+                  <CardTitle className="text-2xl sm:text-3xl lg:text-4xl text-slate-800 mb-3">
+                    {board}
+                  </CardTitle>
+                  <CardDescription className="text-base sm:text-lg text-slate-600">
+                    {boardDescriptions[board] || boardDescriptions.default}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Button
+                    data-testid={`explore-${board.toLowerCase()}-btn`}
+                    className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-xl py-6 text-lg shadow-md"
+                    style={{ transition: 'background-color 0.3s ease' }}
+                  >
+                    Explore {board}s
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+// Curriculum Page with Grade Tabs
+const CurriculumPage = () => {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const boardParam = searchParams.get('board');
+  
   const [curriculum, setCurriculum] = useState([]);
-  const [filters, setFilters] = useState({ grades: [], modules: [], tools: [], boards: [] });
-  const [selectedFilters, setSelectedFilters] = useState({ grade: "", module: "", tool: "", board: "" });
+  const [filters, setFilters] = useState({ grades: [], modules: [], tools: [] });
+  const [selectedGrade, setSelectedGrade] = useState("");
+  const [selectedModule, setSelectedModule] = useState("");
+  const [selectedTool, setSelectedTool] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [selectedCurriculum, setSelectedCurriculum] = useState(null);
-  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     fetchFilters();
-    fetchCurriculum();
   }, []);
 
   useEffect(() => {
-    fetchCurriculum();
-  }, [selectedFilters, searchTerm]);
+    if (selectedGrade) {
+      fetchCurriculum();
+    }
+  }, [boardParam, selectedGrade, selectedModule, selectedTool, searchTerm]);
 
   const fetchFilters = async () => {
     try {
       const response = await axios.get(`${API}/filters`);
-      setFilters(response.data);
+      const sortedGrades = response.data.grades.sort((a, b) => {
+        const numA = parseInt(a.replace('Grade', ''));
+        const numB = parseInt(b.replace('Grade', ''));
+        return numA - numB;
+      });
+      setFilters({
+        grades: sortedGrades,
+        modules: response.data.modules,
+        tools: response.data.tools
+      });
+      // Set Grade 1 as default
+      if (sortedGrades.length > 0) {
+        setSelectedGrade(sortedGrades[0]);
+      }
     } catch (error) {
       console.error("Error fetching filters:", error);
       toast.error("Failed to load filters");
@@ -47,10 +179,10 @@ const Home = () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
-      if (selectedFilters.grade) params.append("grade", selectedFilters.grade);
-      if (selectedFilters.module) params.append("module", selectedFilters.module);
-      if (selectedFilters.tool) params.append("tool", selectedFilters.tool);
-      if (selectedFilters.board) params.append("board", selectedFilters.board);
+      if (boardParam) params.append("board", boardParam);
+      if (selectedGrade) params.append("grade", selectedGrade);
+      if (selectedModule) params.append("module", selectedModule);
+      if (selectedTool) params.append("tool", selectedTool);
       if (searchTerm) params.append("search", searchTerm);
 
       const response = await axios.get(`${API}/curriculum?${params.toString()}`);
@@ -63,44 +195,136 @@ const Home = () => {
     }
   };
 
-  const handleFilterChange = (key, value) => {
-    setSelectedFilters(prev => ({ ...prev, [key]: value === "all" ? "" : value }));
+  const handleGradeChange = (grade) => {
+    setSelectedGrade(grade);
   };
-
-  const clearFilters = () => {
-    setSelectedFilters({ grade: "", module: "", tool: "", board: "" });
-    setSearchTerm("");
-  };
-
-  const activeFilterCount = Object.values(selectedFilters).filter(v => v !== "").length + (searchTerm ? 1 : 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-md border-b border-blue-100 sticky top-0 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 sm:p-3 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
-                <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+          <div className="flex flex-col gap-4">
+            {/* Top row - Back button and Title */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Button
+                  data-testid="back-to-boards-btn"
+                  variant="ghost"
+                  onClick={() => navigate('/')}
+                  className="gap-2 hover:bg-blue-50 rounded-lg px-3 py-2"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                  <span className="hidden sm:inline">Back</span>
+                </Button>
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shadow-md">
+                    <Layers className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h1 className="text-xl sm:text-2xl font-bold text-slate-800">{boardParam}s</h1>
+                    <p className="text-sm text-slate-600">ICT360 Curriculum</p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-800">ICT360</h1>
-                <p className="text-sm sm:text-base text-slate-600">Curriculum Explorer</p>
+
+              {/* Search Bar */}
+              <div className="relative w-full max-w-xs hidden md:block">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Input
+                  data-testid="search-input"
+                  type="text"
+                  placeholder="Search..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10 pr-4 py-2 border-slate-200 focus:ring-2 focus:ring-blue-500 rounded-lg"
+                />
               </div>
             </div>
 
-            {/* Search Bar */}
-            <div className="relative w-full sm:w-96">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-slate-400" />
-              <Input
-                data-testid="search-input"
-                type="text"
-                placeholder="Search curriculum..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 sm:pl-12 pr-4 py-2 sm:py-3 text-base sm:text-lg border-slate-200 focus:ring-2 focus:ring-blue-500 rounded-xl"
-              />
+            {/* Mobile Search */}
+            <div className="md:hidden">
+              <div className="relative w-full">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Input
+                  data-testid="search-input-mobile"
+                  type="text"
+                  placeholder="Search curriculum..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10 pr-4 py-2 border-slate-200 focus:ring-2 focus:ring-blue-500 rounded-lg"
+                />
+              </div>
+            </div>
+
+            {/* Grade Tabs - Horizontal Scrollable */}
+            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
+              <Tabs value={selectedGrade} onValueChange={handleGradeChange} className="w-full">
+                <TabsList className="inline-flex h-12 items-center justify-start rounded-lg bg-slate-100 p-1 gap-1">
+                  {filters.grades.map((grade) => (
+                    <TabsTrigger
+                      key={grade}
+                      value={grade}
+                      data-testid={`grade-tab-${grade.toLowerCase().replace(' ', '-')}`}
+                      className="rounded-md px-4 sm:px-6 py-2 text-sm sm:text-base font-medium whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-sm"
+                    >
+                      {grade}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </Tabs>
+            </div>
+
+            {/* Filters - Module and Tool */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                <Filter className="h-4 w-4" />
+                Filters:
+              </div>
+              
+              <Select
+                value={selectedModule || "all"}
+                onValueChange={(value) => setSelectedModule(value === "all" ? "" : value)}
+              >
+                <SelectTrigger data-testid="module-filter" className="w-48 rounded-lg">
+                  <SelectValue placeholder="All Modules" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Modules</SelectItem>
+                  {filters.modules.map(module => (
+                    <SelectItem key={module} value={module}>{module}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <Select
+                value={selectedTool || "all"}
+                onValueChange={(value) => setSelectedTool(value === "all" ? "" : value)}
+              >
+                <SelectTrigger data-testid="tool-filter" className="w-48 rounded-lg">
+                  <SelectValue placeholder="All Tools" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Tools</SelectItem>
+                  {filters.tools.map(tool => (
+                    <SelectItem key={tool} value={tool}>{tool}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              {(selectedModule || selectedTool) && (
+                <Button
+                  data-testid="clear-filters-btn"
+                  variant="ghost"
+                  onClick={() => {
+                    setSelectedModule("");
+                    setSelectedTool("");
+                  }}
+                  className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg"
+                >
+                  Clear Filters
+                </Button>
+              )}
             </div>
           </div>
         </div>
@@ -108,128 +332,10 @@ const Home = () => {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {/* Filter Section */}
-        <div className="mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
-            <Button
-              data-testid="toggle-filters-btn"
-              variant="outline"
-              onClick={() => setShowFilters(!showFilters)}
-              className="gap-2 border-slate-300 hover:bg-blue-50 rounded-lg px-4 py-2 sm:px-5 sm:py-3 text-base sm:text-lg"
-            >
-              <Filter className="h-4 w-4 sm:h-5 sm:w-5" />
-              Filters
-              {activeFilterCount > 0 && (
-                <Badge className="ml-2 bg-blue-600 text-white rounded-full px-2 py-1">{activeFilterCount}</Badge>
-              )}
-            </Button>
-
-            {activeFilterCount > 0 && (
-              <Button
-                data-testid="clear-filters-btn"
-                variant="ghost"
-                onClick={clearFilters}
-                className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg text-base sm:text-lg"
-              >
-                Clear All
-              </Button>
-            )}
-          </div>
-
-          {/* Filter Dropdowns */}
-          {showFilters && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 bg-white rounded-xl shadow-md border border-slate-200">
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
-                  <GraduationCap className="h-4 w-4" />
-                  Grade
-                </label>
-                <Select
-                  value={selectedFilters.grade || "all"}
-                  onValueChange={(value) => handleFilterChange("grade", value)}
-                >
-                  <SelectTrigger data-testid="grade-filter" className="rounded-lg text-base">
-                    <SelectValue placeholder="All Grades" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Grades</SelectItem>
-                    {filters.grades.map(grade => (
-                      <SelectItem key={grade} value={grade}>{grade}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
-                  <ClipboardList className="h-4 w-4" />
-                  Module
-                </label>
-                <Select
-                  value={selectedFilters.module || "all"}
-                  onValueChange={(value) => handleFilterChange("module", value)}
-                >
-                  <SelectTrigger data-testid="module-filter" className="rounded-lg text-base">
-                    <SelectValue placeholder="All Modules" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Modules</SelectItem>
-                    {filters.modules.map(module => (
-                      <SelectItem key={module} value={module}>{module}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
-                  <Wrench className="h-4 w-4" />
-                  Tool
-                </label>
-                <Select
-                  value={selectedFilters.tool || "all"}
-                  onValueChange={(value) => handleFilterChange("tool", value)}
-                >
-                  <SelectTrigger data-testid="tool-filter" className="rounded-lg text-base">
-                    <SelectValue placeholder="All Tools" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Tools</SelectItem>
-                    {filters.tools.map(tool => (
-                      <SelectItem key={tool} value={tool}>{tool}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
-                  <Tag className="h-4 w-4" />
-                  Board
-                </label>
-                <Select
-                  value={selectedFilters.board || "all"}
-                  onValueChange={(value) => handleFilterChange("board", value)}
-                >
-                  <SelectTrigger data-testid="board-filter" className="rounded-lg text-base">
-                    <SelectValue placeholder="All Boards" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Boards</SelectItem>
-                    {filters.boards.map(board => (
-                      <SelectItem key={board} value={board}>{board}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          )}
-        </div>
-
         {/* Results Count */}
         <div className="mb-4 sm:mb-6">
           <p className="text-base sm:text-lg text-slate-600">
-            {loading ? "Loading..." : `${curriculum.length} curriculum ${curriculum.length === 1 ? 'item' : 'items'} found`}
+            {loading ? "Loading..." : `${curriculum.length} ${boardParam?.toLowerCase()}${curriculum.length === 1 ? '' : 's'} found in ${selectedGrade}`}
           </p>
         </div>
 
@@ -266,6 +372,9 @@ const Home = () => {
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-110"
                     style={{ transition: 'transform 0.5s ease' }}
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
                   />
                   <div className="absolute top-3 right-3 flex gap-2">
                     <Badge className="bg-blue-600 text-white shadow-lg px-3 py-1 rounded-full text-sm">
@@ -280,7 +389,7 @@ const Home = () => {
                 <CardContent className="space-y-3">
                   <div className="flex items-center gap-2 text-slate-600">
                     <Clock className="h-4 w-4" />
-                    <span className="text-sm sm:text-base">{item.sessions} sessions</span>
+                    <span className="text-sm sm:text-base">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Badge variant="outline" className="text-xs sm:text-sm border-blue-300 text-blue-700 rounded-md px-2 py-1">
@@ -288,9 +397,6 @@ const Home = () => {
                     </Badge>
                     <Badge variant="outline" className="text-xs sm:text-sm border-indigo-300 text-indigo-700 rounded-md px-2 py-1">
                       {item.module}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs sm:text-sm border-purple-300 text-purple-700 rounded-md px-2 py-1">
-                      {item.board}
                     </Badge>
                   </div>
                   <div className="pt-2">
@@ -320,6 +426,9 @@ const Home = () => {
                     src={selectedCurriculum.thumbnail}
                     alt={selectedCurriculum.name}
                     className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
                   />
                 </div>
                 <DialogTitle className="text-2xl sm:text-3xl text-slate-800">{selectedCurriculum.name}</DialogTitle>
@@ -336,7 +445,7 @@ const Home = () => {
                   </div>
                   <div className="space-y-2">
                     <p className="text-sm font-medium text-slate-500">Sessions</p>
-                    <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.sessions} sessions</p>
+                    <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.sessions} session{selectedCurriculum.sessions > 1 ? 's' : ''}</p>
                   </div>
                   <div className="space-y-2">
                     <p className="text-sm font-medium text-slate-500">Tool</p>
@@ -347,21 +456,23 @@ const Home = () => {
                     <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.module}</p>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-sm font-medium text-slate-500">Board</p>
+                    <p className="text-sm font-medium text-slate-500">Type</p>
                     <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.board}</p>
                   </div>
                 </div>
 
-                <div className="space-y-3">
-                  <p className="text-sm font-medium text-slate-500">Concepts Covered</p>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedCurriculum.concepts.map((concept, idx) => (
-                      <Badge key={idx} className="bg-blue-100 text-blue-800 rounded-lg px-3 py-2 text-sm sm:text-base">
-                        {concept}
-                      </Badge>
-                    ))}
+                {selectedCurriculum.concepts && selectedCurriculum.concepts.length > 0 && (
+                  <div className="space-y-3">
+                    <p className="text-sm font-medium text-slate-500">Concepts Covered</p>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedCurriculum.concepts.map((concept, idx) => (
+                        <Badge key={idx} className="bg-blue-100 text-blue-800 rounded-lg px-3 py-2 text-sm sm:text-base">
+                          {concept}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </>
           )}
@@ -378,7 +489,8 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<BoardSelection />} />
+          <Route path="/curriculum" element={<CurriculumPage />} />
         </Routes>
       </BrowserRouter>
     </div>
