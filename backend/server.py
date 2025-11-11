@@ -145,9 +145,27 @@ async def get_filter_options():
         boards=sorted(boards) if boards else []
     )
 
+@api_router.get("/stats")
+async def get_stats():
+    """Get curriculum statistics"""
+    total = await db.curriculum.count_documents({})
+    
+    # Get counts by category
+    grades_pipeline = [{"$group": {"_id": "$grade", "count": {"$sum": 1}}}]
+    modules_pipeline = [{"$group": {"_id": "$module", "count": {"$sum": 1}}}]
+    
+    grades_stats = await db.curriculum.aggregate(grades_pipeline).to_list(100)
+    modules_stats = await db.curriculum.aggregate(modules_pipeline).to_list(100)
+    
+    return {
+        "total": total,
+        "by_grade": {item["_id"]: item["count"] for item in grades_stats},
+        "by_module": {item["_id"]: item["count"] for item in modules_stats}
+    }
+
 @api_router.post("/seed-data")
 async def seed_data():
-    """Seed initial curriculum data"""
+    """Seed initial curriculum data (for demo purposes only)"""
     # Check if data already exists
     count = await db.curriculum.count_documents({})
     if count > 0:
