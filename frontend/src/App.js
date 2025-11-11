@@ -429,7 +429,7 @@ const CurriculumPage = () => {
 
               {/* Board name */}
               <div>
-                <h1 className="text-lg font-bold text-slate-800">{boardParam} Curriculum</h1>
+                <h1 className="text-lg font-bold text-white">{boardParam} Curriculum</h1>
               </div>
             </div>
             
