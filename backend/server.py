@@ -54,6 +54,7 @@ class CurriculumCreate(BaseModel):
     module: str
     tool: str
     board: str
+    type: str
 
 class FilterOptions(BaseModel):
     grades: List[str]
