@@ -111,13 +111,13 @@ const BoardSelection = () => {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
+            <div className="grid grid-cols-2 gap-4 max-w-3xl mx-auto">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-64 bg-white/10 rounded-2xl animate-pulse" />
+                <div key={i} className="h-48 bg-white/10 rounded-2xl animate-pulse" />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
+            <div className="grid grid-cols-2 gap-4 max-w-3xl mx-auto">
               {sortedBoards.map((board) => {
                 const data = boardData[board] || boardData["ICT360"];
                 return (
