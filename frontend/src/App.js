@@ -84,7 +84,7 @@ const BoardSelection = () => {
       {/* Content */}
       <div className="relative z-10">
         {/* Navbar */}
-        <nav className="bg-white shadow-md h-16 relative">
+        <nav className="shadow-md h-16 relative" style={{ backgroundColor: '#182750' }}>
           <div className="max-w-7xl mx-auto px-4 h-full">
             <div className="flex items-center justify-between h-full">
               {/* Hamburger Menu */}
