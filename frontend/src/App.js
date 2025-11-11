@@ -72,14 +72,26 @@ const BoardSelection = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#0f172a] relative overflow-hidden">
-      {/* Background Pattern */}
+    <div className="min-h-screen relative overflow-hidden" style={{ 
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)'
+    }}>
+      {/* Background Pattern with geometric shapes */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
-          backgroundSize: '40px 40px'
+          backgroundImage: `
+            radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15) 0%, transparent 50%),
+            linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%),
+            linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%)
+          `,
+          backgroundSize: '100% 100%, 100% 100%, 50px 50px, 50px 50px'
         }}></div>
       </div>
+      
+      {/* Floating decorative elements */}
+      <div className="absolute top-20 left-10 w-32 h-32 bg-white/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+      <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
 
       {/* Content */}
       <div className="relative z-10">
