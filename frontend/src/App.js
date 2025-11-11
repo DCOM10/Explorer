@@ -37,93 +37,126 @@ const BoardSelection = () => {
     }
   };
 
-  const boardDescriptions = {
-    "CBSE": "Central Board of Secondary Education curriculum aligned content",
-    "STATE BOARD": "State Board curriculum aligned content",
-    "CAMBRIDGE": "Cambridge International curriculum aligned content",
-    "ICT360": "ICT360 specially curated curriculum content"
-  };
-
-  const boardColors = {
-    "CBSE": "from-blue-500 to-indigo-600",
-    "STATE BOARD": "from-green-500 to-emerald-600",
-    "CAMBRIDGE": "from-purple-500 to-pink-600",
-    "ICT360": "from-orange-500 to-red-600"
+  const boardData = {
+    "ICT360": {
+      label: "ICT360",
+      description: "Integrated Technology Curriculum for 21st century education",
+      color: "#1e40af",
+      bgColor: "#1e3a8a"
+    },
+    "CBSE": {
+      label: "CBSE",
+      description: "National education board in India for public and private schools.",
+      color: "#0891b2",
+      bgColor: "#0e7490"
+    },
+    "CAMBRIDGE": {
+      label: "CAMBRIDGE",
+      description: "International qualification offered by Cambridge Assessment International Education.",
+      color: "#ea580c",
+      bgColor: "#c2410c"
+    },
+    "STATE BOARD": {
+      label: "STATE",
+      description: "Education boards managed by individual states in India to oversee and implement tailored curricula for schools.",
+      color: "#dc2626",
+      bgColor: "#b91c1c"
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
-      {/* Header */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-blue-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <div className="flex items-center gap-3">
-            <div className="p-3 sm:p-4 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
-              <BookOpen className="h-8 w-8 sm:h-10 sm:w-10 text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">ICT360</h1>
-              <p className="text-base sm:text-lg text-slate-600">Curriculum Explorer</p>
+    <div className="min-h-screen bg-[#0f172a] relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }}></div>
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10">
+        {/* Header with Logo */}
+        <header className="pt-8 sm:pt-12 pb-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-center mb-8">
+              <div className="bg-white rounded-xl px-8 py-4 shadow-2xl">
+                <h1 className="text-3xl sm:text-4xl font-bold text-[#1e40af]">ICT360</h1>
+                <p className="text-sm text-slate-600 text-center">TechED Ecosystem</p>
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 mb-4">
-            Select Your Board
-          </h2>
-          <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
-            Choose the educational board to explore aligned curriculum
-          </p>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-64 bg-white rounded-2xl animate-pulse" />
-            ))}
+        {/* Main Content */}
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div className="text-center mb-12 sm:mb-16">
+            <div className="bg-[#1e40af] rounded-2xl px-6 py-4 inline-block shadow-xl">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-white">
+                Select and Explore the ICT Curriculum Aligned with Your National Education Board / Standards.
+              </h2>
+            </div>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {boards.map((board) => (
-              <Card
-                key={board}
-                data-testid={`board-card-${board.toLowerCase().replace(/\s+/g, '-')}`}
-                onClick={() => navigate(`/curriculum?board=${encodeURIComponent(board)}`)}
-                className="cursor-pointer hover:shadow-2xl border-2 border-slate-200 rounded-2xl bg-white p-6 group"
-                style={{
-                  transform: 'translateZ(0)',
-                  backfaceVisibility: 'hidden',
-                  willChange: 'transform, box-shadow'
-                }}
-              >
-                <CardHeader className="text-center pb-4">
-                  <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${boardColors[board] || 'from-slate-500 to-slate-600'} rounded-xl shadow-lg flex items-center justify-center group-hover:scale-110`} style={{ transition: 'transform 0.3s ease' }}>
-                    <GraduationCap className="h-10 w-10 text-white" />
-                  </div>
-                  <CardTitle className="text-xl sm:text-2xl text-slate-800 mb-2">
-                    {board}
-                  </CardTitle>
-                  <CardDescription className="text-sm text-slate-600">
-                    {boardDescriptions[board] || "Explore curriculum content"}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <Button
-                    data-testid={`explore-${board.toLowerCase().replace(/\s+/g, '-')}-btn`}
-                    className={`w-full bg-gradient-to-r ${boardColors[board] || 'from-slate-500 to-slate-600'} hover:opacity-90 text-white rounded-xl py-5 text-base shadow-md`}
-                    style={{ transition: 'opacity 0.3s ease' }}
+
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="h-96 bg-white/10 rounded-3xl animate-pulse" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+              {boards.map((board) => {
+                const data = boardData[board] || boardData["ICT360"];
+                return (
+                  <div
+                    key={board}
+                    data-testid={`board-card-${board.toLowerCase().replace(/\s+/g, '-')}`}
+                    onClick={() => navigate(`/curriculum?board=${encodeURIComponent(board)}`)}
+                    className="cursor-pointer group"
+                    style={{
+                      transform: 'translateZ(0)',
+                      backfaceVisibility: 'hidden'
+                    }}
                   >
-                    Explore
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
-      </main>
+                    <div className="bg-white rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl h-full flex flex-col" style={{ transition: 'all 0.3s ease' }}>
+                      {/* Board Label */}
+                      <div className="relative">
+                        <div 
+                          className="text-center py-3 px-6 rounded-br-3xl inline-block"
+                          style={{ backgroundColor: data.color }}
+                        >
+                          <h3 className="text-xl sm:text-2xl font-bold text-white">{data.label}</h3>
+                        </div>
+                      </div>
+
+                      {/* Logo Area */}
+                      <div className="flex-1 flex items-center justify-center py-8 px-6">
+                        <div 
+                          className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110"
+                          style={{ 
+                            backgroundColor: data.bgColor,
+                            transition: 'transform 0.3s ease'
+                          }}
+                        >
+                          <GraduationCap className="h-20 w-20 sm:h-24 sm:w-24 text-white" />
+                        </div>
+                      </div>
+
+                      {/* Description */}
+                      <div className="px-6 pb-6 text-center">
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                          {data.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 };
