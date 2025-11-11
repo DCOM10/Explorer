@@ -99,13 +99,13 @@ const BoardSelection = () => {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6 max-w-3xl mx-auto">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-96 bg-white/10 rounded-3xl animate-pulse" />
+                <div key={i} className="h-72 bg-white/10 rounded-3xl animate-pulse" />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6 max-w-3xl mx-auto">
               {boards.map((board) => {
                 const data = boardData[board] || boardData["ICT360"];
                 return (
@@ -123,20 +123,20 @@ const BoardSelection = () => {
                       {/* Board Label */}
                       <div className="relative">
                         <div 
-                          className="text-center py-3 px-6 rounded-br-3xl inline-block"
+                          className="text-center py-2 px-5 rounded-br-3xl inline-block"
                           style={{ backgroundColor: data.color }}
                         >
-                          <h3 className="text-xl sm:text-2xl font-bold text-white">{data.label}</h3>
+                          <h3 className="text-lg sm:text-xl font-bold text-white">{data.label}</h3>
                         </div>
                       </div>
 
                       {/* Logo Area */}
-                      <div className="flex-1 flex items-center justify-center py-8 px-6">
+                      <div className="flex-1 flex items-center justify-center py-4 px-4">
                         {board === 'ICT360' && (
                           <img 
                             src="/ict360-logo.png" 
                             alt="ICT360 Logo"
-                            className="w-48 h-48 sm:w-56 sm:h-56 object-contain group-hover:scale-110"
+                            className="w-36 h-36 sm:w-40 sm:h-40 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -144,7 +144,7 @@ const BoardSelection = () => {
                           <img 
                             src="/cbse-logo.png" 
                             alt="CBSE Logo"
-                            className="w-40 h-40 sm:w-48 sm:h-48 object-contain group-hover:scale-110"
+                            className="w-32 h-32 sm:w-36 sm:h-36 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -152,7 +152,7 @@ const BoardSelection = () => {
                           <img 
                             src="/cambridge-logo.png" 
                             alt="Cambridge Logo"
-                            className="w-40 h-40 sm:w-48 sm:h-48 object-contain group-hover:scale-110"
+                            className="w-32 h-32 sm:w-36 sm:h-36 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -160,26 +160,26 @@ const BoardSelection = () => {
                           <img 
                             src="/state-logo.png" 
                             alt="State Board Logo"
-                            className="w-full h-40 sm:h-48 object-contain group-hover:scale-110 px-4"
+                            className="w-full h-32 sm:h-36 object-contain group-hover:scale-110 px-3"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
                         {!['CBSE', 'CAMBRIDGE', 'STATE BOARD', 'ICT360'].includes(board) && (
                           <div 
-                            className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110"
+                            className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110"
                             style={{ 
                               backgroundColor: data.bgColor,
                               transition: 'transform 0.3s ease'
                             }}
                           >
-                            <GraduationCap className="h-20 w-20 sm:h-24 sm:w-24 text-white" />
+                            <GraduationCap className="h-16 w-16 sm:h-20 sm:w-20 text-white" />
                           </div>
                         )}
                       </div>
 
                       {/* Description */}
-                      <div className="px-6 pb-6 text-center">
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <div className="px-4 pb-4 text-center">
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                           {data.description}
                         </p>
                       </div>
