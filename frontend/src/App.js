@@ -573,20 +573,24 @@ const CurriculumPage = () => {
                       }}
                     />
                   </div>
-                  <CardContent className="p-3 space-y-2">
+                  <CardContent className="p-3 flex flex-col h-full">
                     {/* Project Name */}
-                    <h3 className="text-sm font-semibold text-slate-800 line-clamp-2">{item.name}</h3>
+                    <h3 className="text-sm font-semibold text-slate-800 line-clamp-2 mb-2">{item.name}</h3>
                     
-                    {/* Concepts */}
-                    {item.concepts && item.concepts.length > 0 && (
-                      <div className="text-xs text-slate-700">
-                        {item.concepts.slice(0, 5).join(', ')}
-                        {item.concepts.length > 5 && `, +${item.concepts.length - 5} more`}
-                      </div>
-                    )}
+                    {/* Concepts - Fixed to 2 lines */}
+                    <div className="text-xs text-slate-700 line-clamp-2 mb-2 flex-grow">
+                      {item.concepts && item.concepts.length > 0 ? (
+                        <>
+                          {item.concepts.slice(0, 5).join(', ')}
+                          {item.concepts.length > 5 && `, +${item.concepts.length - 5} more`}
+                        </>
+                      ) : (
+                        <span className="text-slate-400">No concepts listed</span>
+                      )}
+                    </div>
                     
                     {/* Sessions */}
-                    <div className="flex items-center gap-1 text-slate-600">
+                    <div className="flex items-center gap-1 text-slate-600 mb-2">
                       <Clock className="h-3 w-3" />
                       <span className="text-xs">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
                     </div>
@@ -594,7 +598,7 @@ const CurriculumPage = () => {
                     {/* View Details Button */}
                     <Button
                       data-testid={`view-details-btn-${item.id}`}
-                      className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-md py-1.5 text-xs shadow-sm"
+                      className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-md py-1.5 text-xs shadow-sm mt-auto"
                       style={{ transition: 'background-color 0.3s ease' }}
                     >
                       View Details
