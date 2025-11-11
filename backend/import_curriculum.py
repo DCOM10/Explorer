@@ -73,12 +73,12 @@ async def import_curriculum_data():
                     except:
                         pass
                 
-                state_grade = row.get('STATE (Grade alignment)', '')
+                state_grade = row.get('STATE BOARD (Grade alignment)', '')
                 if pd.notna(state_grade) and state_grade != '':
                     try:
                         grade_num = int(float(state_grade))
-                        boards.append('STATE')
-                        grade_alignments['STATE'] = f"Grade{grade_num}"
+                        boards.append('STATE BOARD')
+                        grade_alignments['STATE BOARD'] = f"Grade{grade_num}"
                     except:
                         pass
                 
