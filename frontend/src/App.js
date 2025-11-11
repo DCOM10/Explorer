@@ -125,24 +125,24 @@ const BoardSelection = () => {
                       backfaceVisibility: 'hidden'
                     }}
                   >
-                    <div className="bg-white rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl h-full flex flex-col" style={{ transition: 'all 0.3s ease' }}>
+                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl h-full flex flex-col" style={{ transition: 'all 0.3s ease' }}>
                       {/* Board Label */}
                       <div className="relative">
                         <div 
-                          className="text-center py-2 px-5 rounded-br-3xl inline-block"
+                          className="text-center py-1.5 px-4 rounded-br-2xl inline-block"
                           style={{ backgroundColor: data.color }}
                         >
-                          <h3 className="text-lg sm:text-xl font-bold text-white">{data.label}</h3>
+                          <h3 className="text-base font-bold text-white">{data.label}</h3>
                         </div>
                       </div>
 
                       {/* Logo Area */}
-                      <div className="flex-1 flex items-center justify-center py-4 px-4">
+                      <div className="flex-1 flex items-center justify-center py-3 px-3">
                         {board === 'ICT360' && (
                           <img 
                             src="/ict360-logo.png" 
                             alt="ICT360 Logo"
-                            className="w-36 h-36 sm:w-40 sm:h-40 object-contain group-hover:scale-110"
+                            className="w-28 h-28 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -150,7 +150,7 @@ const BoardSelection = () => {
                           <img 
                             src="/cbse-logo.png" 
                             alt="CBSE Logo"
-                            className="w-32 h-32 sm:w-36 sm:h-36 object-contain group-hover:scale-110"
+                            className="w-28 h-28 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -158,7 +158,7 @@ const BoardSelection = () => {
                           <img 
                             src="/cambridge-logo.png" 
                             alt="Cambridge Logo"
-                            className="w-32 h-32 sm:w-36 sm:h-36 object-contain group-hover:scale-110"
+                            className="w-28 h-28 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -166,26 +166,26 @@ const BoardSelection = () => {
                           <img 
                             src="/state-logo.png" 
                             alt="State Board Logo"
-                            className="w-full h-32 sm:h-36 object-contain group-hover:scale-110 px-3"
+                            className="w-full h-28 object-contain group-hover:scale-110 px-2"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
                         {!['CBSE', 'CAMBRIDGE', 'STATE BOARD', 'ICT360'].includes(board) && (
                           <div 
-                            className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110"
+                            className="w-28 h-28 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110"
                             style={{ 
                               backgroundColor: data.bgColor,
                               transition: 'transform 0.3s ease'
                             }}
                           >
-                            <GraduationCap className="h-16 w-16 sm:h-20 sm:w-20 text-white" />
+                            <GraduationCap className="h-16 w-16 text-white" />
                           </div>
                         )}
                       </div>
 
                       {/* Description */}
-                      <div className="px-4 pb-4 text-center">
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <div className="px-3 pb-3 text-center">
+                        <p className="text-xs text-slate-600 leading-snug">
                           {data.description}
                         </p>
                       </div>
