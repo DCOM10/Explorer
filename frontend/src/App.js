@@ -562,7 +562,7 @@ const CurriculumPage = () => {
                     willChange: 'transform, box-shadow'
                   }}
                 >
-                  <div className="relative h-32 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
+                  <div className="relative h-40 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
                     <img
                       src={item.thumbnail}
                       alt={item.name}
@@ -572,47 +572,40 @@ const CurriculumPage = () => {
                         e.target.style.display = 'none';
                       }}
                     />
-                    <div className="absolute top-1.5 right-1.5 flex gap-1">
-                      <Badge className={`shadow-md px-2 py-0.5 rounded-full text-xs ${
-                        item.type === 'Project' 
-                          ? 'bg-green-600 text-white' 
-                          : 'bg-blue-600 text-white'
-                      }`}>
-                        {item.type}
-                      </Badge>
-                    </div>
-                    <div className="absolute top-1.5 left-1.5">
-                      <Badge className="bg-slate-800 text-white shadow-md px-2 py-0.5 rounded-full text-xs">
-                        {item.grade}
-                      </Badge>
-                    </div>
                   </div>
-                  <CardHeader className="pb-2 pt-2 px-2">
-                    <CardTitle className="text-xs line-clamp-2 text-slate-800">{item.name}</CardTitle>
-                    <CardDescription className="line-clamp-1 text-slate-600 text-xs">{item.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-1.5 px-2 pb-2">
+                  <CardContent className="p-3 space-y-2">
+                    {/* Project Name */}
+                    <h3 className="text-sm font-semibold text-slate-800 line-clamp-2">{item.name}</h3>
+                    
+                    {/* Concepts Covered */}
+                    {item.concepts && item.concepts.length > 0 && (
+                      <div>
+                        <p className="text-xs text-slate-500 mb-1">Concepts Covered:</p>
+                        <ul className="text-xs text-slate-700 space-y-0.5">
+                          {item.concepts.slice(0, 3).map((concept, idx) => (
+                            <li key={idx} className="line-clamp-1">• {concept}</li>
+                          ))}
+                          {item.concepts.length > 3 && (
+                            <li className="text-slate-500">+{item.concepts.length - 3} more</li>
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                    
+                    {/* Sessions */}
                     <div className="flex items-center gap-1 text-slate-600">
                       <Clock className="h-3 w-3" />
                       <span className="text-xs">{item.sessions} session{item.sessions > 1 ? 's' : ''}</span>
                     </div>
-                    <div className="flex flex-wrap gap-1">
-                      <Badge variant="outline" className="text-xs border-blue-300 text-blue-700 rounded-sm px-1.5 py-0.5">
-                        {item.tool}
-                      </Badge>
-                      <Badge variant="outline" className="text-xs border-indigo-300 text-indigo-700 rounded-sm px-1.5 py-0.5">
-                        {item.module}
-                      </Badge>
-                    </div>
-                    <div className="pt-1">
-                      <Button
-                        data-testid={`view-details-btn-${item.id}`}
-                        className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-md py-1.5 text-xs shadow-sm"
-                        style={{ transition: 'background-color 0.3s ease' }}
-                      >
-                        View Details
-                      </Button>
-                    </div>
+                    
+                    {/* View Details Button */}
+                    <Button
+                      data-testid={`view-details-btn-${item.id}`}
+                      className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-md py-1.5 text-xs shadow-sm"
+                      style={{ transition: 'background-color 0.3s ease' }}
+                    >
+                      View Details
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
