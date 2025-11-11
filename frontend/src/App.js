@@ -444,6 +444,16 @@ const CurriculumPage = () => {
           <div className="flex flex-col gap-4">
             {/* Back button and Grade Tabs */}
             <div className="flex items-center gap-4">
+              <Button
+                data-testid="back-to-boards-btn"
+                variant="ghost"
+                onClick={() => navigate('/')}
+                className="gap-2 hover:bg-blue-50 rounded-lg px-3 py-2"
+              >
+                <ArrowLeft className="h-5 w-5" />
+                <span className="hidden sm:inline">Back</span>
+              </Button>
+            </div>
 
             {/* Grade Tabs */}
             <div className="overflow-x-auto scrollbar-hide">
