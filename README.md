@@ -72,6 +72,20 @@ Get all available filter options (grades, modules, tools, boards)
 ### POST /api/seed-data
 Seed the database with sample curriculum data (development only)
 
+## User Journey
+
+1. **Landing Page**: Select between Lessons (structured learning) or Projects (hands-on)
+2. **Curriculum View**: 
+   - Horizontal grade strip at top (Grade 1-12)
+   - Grade 1 selected by default
+   - Module and Tool filter buttons below grades
+3. **Filtering**:
+   - Click "Modules" or "Tools" to open sidebar
+   - Sidebar shows only modules/tools available in current grade
+   - Click any item in sidebar to filter curriculum
+   - Multiple filters can be applied
+4. **View Details**: Click any curriculum card to see full information
+
 ## Getting Started
 
 ### Prerequisites
@@ -93,9 +107,10 @@ cd frontend
 yarn install
 ```
 
-3. Seed the database:
+3. Import curriculum data from Excel:
 ```bash
-curl -X POST http://localhost:8001/api/seed-data
+cd backend
+python import_curriculum.py
 ```
 
 4. Access the application:
