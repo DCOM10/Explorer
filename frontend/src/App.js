@@ -373,7 +373,20 @@ const CurriculumPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen relative overflow-hidden bg-slate-900">
+      {/* Background Image with 60% opacity */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: 'url(/background-vr-classroom.png)',
+          opacity: 0.6
+        }}
+      ></div>
+      
+      {/* Overlay gradient for better contrast */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/30 to-slate-900/60"></div>
+      
+      <div className="relative z-10">
       {/* Navbar */}
       <nav className="border-b border-slate-700 sticky top-0 z-40 shadow-md h-16 relative" style={{ backgroundColor: '#182750' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
