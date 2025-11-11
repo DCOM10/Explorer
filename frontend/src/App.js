@@ -16,6 +16,23 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Helper function to generate placeholder thumbnails
+const getPlaceholderImage = (id) => {
+  const colors = [
+    'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?w=400&h=300&fit=crop',
+    'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=300&fit=crop'
+  ];
+  // Use a simple hash of the id to consistently assign colors
+  const hash = id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  return colors[hash % colors.length];
+};
+
 // Board Selection Page
 const BoardSelection = () => {
   const navigate = useNavigate();
