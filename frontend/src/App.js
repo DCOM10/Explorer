@@ -577,18 +577,11 @@ const CurriculumPage = () => {
                     {/* Project Name */}
                     <h3 className="text-sm font-semibold text-slate-800 line-clamp-2">{item.name}</h3>
                     
-                    {/* Concepts Covered */}
+                    {/* Concepts */}
                     {item.concepts && item.concepts.length > 0 && (
-                      <div>
-                        <p className="text-xs text-slate-500 mb-1">Concepts Covered:</p>
-                        <ul className="text-xs text-slate-700 space-y-0.5">
-                          {item.concepts.slice(0, 3).map((concept, idx) => (
-                            <li key={idx} className="line-clamp-1">• {concept}</li>
-                          ))}
-                          {item.concepts.length > 3 && (
-                            <li className="text-slate-500">+{item.concepts.length - 3} more</li>
-                          )}
-                        </ul>
+                      <div className="text-xs text-slate-700">
+                        {item.concepts.slice(0, 5).join(', ')}
+                        {item.concepts.length > 5 && `, +${item.concepts.length - 5} more`}
                       </div>
                     )}
                     
