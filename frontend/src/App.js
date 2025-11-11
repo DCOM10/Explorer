@@ -591,7 +591,7 @@ const CurriculumPage = () => {
         )}
 
         {/* Main Content Area */}
-        <main className={`flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ${activeFilterType ? 'max-w-5xl' : 'max-w-7xl mx-auto'}`}>
+        <main className={`flex-1 py-6 sm:py-8 ${activeFilterType ? 'px-4 sm:px-6 max-w-6xl' : 'px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto'}`}>
           {/* Results Count */}
           <div className="mb-4 sm:mb-6">
             <p className="text-base sm:text-lg text-slate-600">
