@@ -483,7 +483,6 @@ const CurriculumPage = () => {
               >
                 <ClipboardList className="h-4 w-4" />
                 Modules
-                {selectedModule && <Badge className="ml-2 bg-white text-blue-600 rounded-full px-2">1</Badge>}
               </Button>
 
               <Button
@@ -494,7 +493,6 @@ const CurriculumPage = () => {
               >
                 <Wrench className="h-4 w-4" />
                 Tools
-                {selectedTool && <Badge className="ml-2 bg-white text-blue-600 rounded-full px-2">1</Badge>}
               </Button>
 
               {(selectedModule || selectedTool) && (
