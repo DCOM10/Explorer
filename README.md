@@ -1,1 +1,137 @@
-# Here are your Instructions
+# ICT360 Curriculum Explorer
+
+A responsive web application for exploring ICT (Information and Communication Technology) curriculum for K-12 students. Built with FastAPI, React, and MongoDB.
+
+## Features
+
+- **Responsive Design**: Optimized for 4K touchscreens, tablets, and smartphones
+- **Advanced Filtering**: Filter by Grade, Module, Tool, and Board
+- **Search Functionality**: Search across curriculum names, descriptions, and concepts
+- **Detailed View**: View comprehensive curriculum information with concepts covered
+- **Modern UI**: Clean, professional interface with smooth animations
+- **Fast Performance**: Optimized MongoDB queries and efficient React rendering
+
+## Tech Stack
+
+### Backend
+- **FastAPI**: Modern Python web framework
+- **MongoDB**: NoSQL database with Motor async driver
+- **Pydantic**: Data validation and serialization
+
+### Frontend
+- **React 19**: Latest React with hooks
+- **Tailwind CSS**: Utility-first CSS framework
+- **Shadcn/UI**: High-quality React components
+- **Lucide React**: Beautiful icon library
+- **Axios**: HTTP client for API requests
+
+## Database Schema
+
+### Curriculum Collection
+```json
+{
+  "id": "uuid",
+  "name": "string",
+  "description": "string",
+  "concepts": ["array", "of", "strings"],
+  "sessions": "number",
+  "thumbnail": "string (image URL)",
+  "grade": "string (e.g., Grade 6)",
+  "module": "string (e.g., Module 1)",
+  "tool": "string (e.g., Scratch, Python)",
+  "board": "string (e.g., CBSE, ICSE, IB)",
+  "created_at": "datetime",
+  "updated_at": "datetime"
+}
+```
+
+## API Endpoints
+
+### GET /api/curriculum
+Get all curriculum items with optional filters
+- Query Parameters:
+  - `grade`: Filter by grade level
+  - `module`: Filter by module
+  - `tool`: Filter by tool/technology
+  - `board`: Filter by educational board
+  - `search`: Search in name, description, and concepts
+
+### GET /api/curriculum/{id}
+Get a single curriculum item by ID
+
+### POST /api/curriculum
+Create a new curriculum item
+
+### GET /api/filters
+Get all available filter options (grades, modules, tools, boards)
+
+### POST /api/seed-data
+Seed the database with sample curriculum data (development only)
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v16+)
+- Python (v3.11+)
+- MongoDB
+
+### Installation
+
+1. Install backend dependencies:
+```bash
+cd backend
+pip install -r requirements.txt
+```
+
+2. Install frontend dependencies:
+```bash
+cd frontend
+yarn install
+```
+
+3. Seed the database:
+```bash
+curl -X POST http://localhost:8001/api/seed-data
+```
+
+4. Access the application:
+- Frontend: https://learningpath-12.preview.emergentagent.com
+- Backend API: https://learningpath-12.preview.emergentagent.com/api
+
+## Design Highlights
+
+- **Color Scheme**: Professional blue gradient palette (sky blue to indigo)
+- **Typography**: Space Grotesk for headings, Inter for body text
+- **Responsive Grid**: 1 column (mobile) → 2 columns (tablet) → 3 columns (desktop)
+- **Touch-Friendly**: 44px minimum tap targets for mobile devices
+- **Performance**: Optimized images, lazy loading, efficient state management
+
+## Curriculum Categories
+
+### Grades
+- Grade 6, 7, 8, 9, 10, 11, 12
+
+### Tools/Technologies
+- Scratch (Visual programming)
+- Python (Text-based programming)
+- HTML/CSS (Web design)
+- JavaScript (Web development)
+
+### Educational Boards
+- CBSE (Central Board of Secondary Education)
+- ICSE (Indian Certificate of Secondary Education)
+- IB (International Baccalaureate)
+
+## Future Enhancements
+
+- User authentication and personalized learning paths
+- Progress tracking for students
+- Admin panel for curriculum management
+- Export curriculum to PDF
+- Integration with learning management systems
+- Multi-language support
+- Offline mode with PWA
+
+## License
+
+Copyright © 2025 ICT360. All rights reserved.
