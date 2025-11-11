@@ -38,17 +38,17 @@ const BoardSelection = () => {
   };
 
   const boardData = {
-    "ICT360": {
-      label: "ICT360",
-      description: "Integrated Technology Curriculum for 21st century education",
-      color: "#1e40af",
-      bgColor: "#1e3a8a"
-    },
     "CBSE": {
       label: "CBSE",
       description: "National education board in India for public and private schools.",
       color: "#0891b2",
       bgColor: "#0e7490"
+    },
+    "ICT360": {
+      label: "ICT360",
+      description: "Integrated Technology Curriculum for 21st century education",
+      color: "#1e40af",
+      bgColor: "#1e3a8a"
     },
     "CAMBRIDGE": {
       label: "CAMBRIDGE",
@@ -63,6 +63,12 @@ const BoardSelection = () => {
       bgColor: "#b91c1c"
     }
   };
+
+  // Sort boards to display in the order: CBSE, ICT360, CAMBRIDGE, STATE BOARD
+  const sortedBoards = boards.sort((a, b) => {
+    const order = ["CBSE", "ICT360", "CAMBRIDGE", "STATE BOARD"];
+    return order.indexOf(a) - order.indexOf(b);
+  });
 
   return (
     <div className="min-h-screen bg-[#0f172a] relative overflow-hidden">
