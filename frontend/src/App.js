@@ -442,21 +442,22 @@ const CurriculumPage = () => {
       <div className="bg-white border-b border-slate-200 shadow-sm pt-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col gap-4">
-            {/* Back button and Grade Tabs */}
-            <div className="flex items-center gap-4">
+            {/* Back button */}
+            <div>
               <Button
                 data-testid="back-to-boards-btn"
                 variant="ghost"
                 onClick={() => navigate('/')}
-                className="gap-2 hover:bg-blue-50 rounded-lg px-2 py-2 flex-shrink-0"
+                className="gap-2 hover:bg-blue-50 rounded-lg px-2 py-2"
               >
                 <ArrowLeft className="h-5 w-5" />
                 <span className="hidden sm:inline">Back</span>
               </Button>
+            </div>
 
-              {/* Grade Tabs */}
-              <div className="overflow-x-auto scrollbar-hide flex-1">
-                <Tabs value={selectedGrade} onValueChange={handleGradeChange} className="w-full">
+            {/* Grade Tabs */}
+            <div className="overflow-x-auto scrollbar-hide">
+              <Tabs value={selectedGrade} onValueChange={handleGradeChange} className="w-full">
                 <TabsList className="inline-flex h-12 items-center justify-start rounded-lg bg-slate-100 p-1 gap-1">
                   {allGrades.map((grade) => (
                     <TabsTrigger
@@ -470,7 +471,6 @@ const CurriculumPage = () => {
                   ))}
                 </TabsList>
               </Tabs>
-              </div>
             </div>
 
             {/* Filter Buttons */}
