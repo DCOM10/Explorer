@@ -529,7 +529,7 @@ const CurriculumPage = () => {
                     setSelectedTool("");
                     setActiveFilterType(null);
                   }}
-                  className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg"
+                  className="text-blue-600 hover:text-blue-700 bg-white hover:bg-slate-50 rounded-lg border border-slate-300"
                 >
                   Clear Filters
                 </Button>
