@@ -386,7 +386,7 @@ const CurriculumPage = () => {
             </div>
 
             {/* Grade Tabs */}
-            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
+            <div className="overflow-x-auto scrollbar-hide">
               <Tabs value={selectedGrade} onValueChange={handleGradeChange} className="w-full">
                 <TabsList className="inline-flex h-12 items-center justify-start rounded-lg bg-slate-100 p-1 gap-1">
                   {allGrades.map((grade) => (
