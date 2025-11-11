@@ -131,7 +131,7 @@ const BoardSelection = () => {
                       backfaceVisibility: 'hidden'
                     }}
                   >
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl flex flex-col h-48" style={{ transition: 'all 0.3s ease' }}>
+                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl flex flex-col h-48 w-48" style={{ transition: 'all 0.3s ease' }}>
                       {/* Board Label */}
                       <div className="relative">
                         <div 
