@@ -125,7 +125,7 @@ const BoardSelection = () => {
                     key={board}
                     data-testid={`board-card-${board.toLowerCase().replace(/\s+/g, '-')}`}
                     onClick={() => navigate(`/curriculum?board=${encodeURIComponent(board)}`)}
-                    className="cursor-pointer group"
+                    className="cursor-pointer group mx-auto"
                     style={{
                       transform: 'translateZ(0)',
                       backfaceVisibility: 'hidden'
