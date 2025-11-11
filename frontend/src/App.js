@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Search, BookOpen, Clock, ArrowLeft, Layers, X, Wrench, ClipboardList } from "lucide-react";
+import { Search, BookOpen, Clock, ArrowLeft, Layers, X, Wrench, ClipboardList, GraduationCap } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -37,16 +37,18 @@ const BoardSelection = () => {
     }
   };
 
-  const boardIcons = {
-    "Lesson": "📚",
-    "Project": "🚀",
-    "default": "📖"
+  const boardDescriptions = {
+    "CBSE": "Central Board of Secondary Education curriculum aligned content",
+    "STATE BOARD": "State Board curriculum aligned content",
+    "CAMBRIDGE": "Cambridge International curriculum aligned content",
+    "ICT360": "ICT360 specially curated curriculum content"
   };
 
-  const boardDescriptions = {
-    "Lesson": "Structured learning modules with step-by-step concepts and guided instruction",
-    "Project": "Hands-on projects where students build real-world applications and creative works",
-    "default": "Explore curriculum content"
+  const boardColors = {
+    "CBSE": "from-blue-500 to-indigo-600",
+    "STATE BOARD": "from-green-500 to-emerald-600",
+    "CAMBRIDGE": "from-purple-500 to-pink-600",
+    "ICT360": "from-orange-500 to-red-600"
   };
 
   return (
@@ -70,51 +72,51 @@ const BoardSelection = () => {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 mb-4">
-            Choose Your Learning Path
+            Select Your Board
           </h2>
           <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
-            Select the type of content you'd like to explore
+            Choose the educational board to explore aligned curriculum
           </p>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {[...Array(2)].map((_, i) => (
-              <div key={i} className="h-80 bg-white rounded-2xl animate-pulse" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="h-64 bg-white rounded-2xl animate-pulse" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {boards.map((board) => (
               <Card
                 key={board}
-                data-testid={`board-card-${board.toLowerCase()}`}
+                data-testid={`board-card-${board.toLowerCase().replace(/\s+/g, '-')}`}
                 onClick={() => navigate(`/curriculum?board=${encodeURIComponent(board)}`)}
-                className="cursor-pointer hover:shadow-2xl border-2 border-slate-200 rounded-2xl bg-white p-6 sm:p-8 group"
+                className="cursor-pointer hover:shadow-2xl border-2 border-slate-200 rounded-2xl bg-white p-6 group"
                 style={{
                   transform: 'translateZ(0)',
                   backfaceVisibility: 'hidden',
                   willChange: 'transform, box-shadow'
                 }}
               >
-                <CardHeader className="text-center pb-6">
-                  <div className="text-7xl sm:text-8xl mb-6 group-hover:scale-110" style={{ transition: 'transform 0.3s ease' }}>
-                    {boardIcons[board] || boardIcons.default}
+                <CardHeader className="text-center pb-4">
+                  <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${boardColors[board] || 'from-slate-500 to-slate-600'} rounded-xl shadow-lg flex items-center justify-center group-hover:scale-110`} style={{ transition: 'transform 0.3s ease' }}>
+                    <GraduationCap className="h-10 w-10 text-white" />
                   </div>
-                  <CardTitle className="text-2xl sm:text-3xl lg:text-4xl text-slate-800 mb-3">
+                  <CardTitle className="text-xl sm:text-2xl text-slate-800 mb-2">
                     {board}
                   </CardTitle>
-                  <CardDescription className="text-base sm:text-lg text-slate-600">
-                    {boardDescriptions[board] || boardDescriptions.default}
+                  <CardDescription className="text-sm text-slate-600">
+                    {boardDescriptions[board] || "Explore curriculum content"}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Button
-                    data-testid={`explore-${board.toLowerCase()}-btn`}
-                    className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-xl py-6 text-lg shadow-md"
-                    style={{ transition: 'background-color 0.3s ease' }}
+                    data-testid={`explore-${board.toLowerCase().replace(/\s+/g, '-')}-btn`}
+                    className={`w-full bg-gradient-to-r ${boardColors[board] || 'from-slate-500 to-slate-600'} hover:opacity-90 text-white rounded-xl py-5 text-base shadow-md`}
+                    style={{ transition: 'opacity 0.3s ease' }}
                   >
-                    Explore {board}s
+                    Explore
                   </Button>
                 </CardContent>
               </Card>
@@ -140,7 +142,7 @@ const CurriculumPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [selectedCurriculum, setSelectedCurriculum] = useState(null);
-  const [activeFilterType, setActiveFilterType] = useState(null); // 'module' or 'tool'
+  const [activeFilterType, setActiveFilterType] = useState(null);
   const [gradeModules, setGradeModules] = useState([]);
   const [gradeTools, setGradeTools] = useState([]);
 
@@ -170,7 +172,6 @@ const CurriculumPage = () => {
         return numA - numB;
       });
       setAllGrades(sortedGrades);
-      // Set Grade 1 as default
       if (sortedGrades.length > 0) {
         setSelectedGrade(sortedGrades[0]);
       }
@@ -182,7 +183,6 @@ const CurriculumPage = () => {
 
   const fetchGradeSpecificFilters = async () => {
     try {
-      // Fetch curriculum for the specific grade and board to get available modules and tools
       const params = new URLSearchParams();
       if (boardParam) params.append("board", boardParam);
       if (selectedGrade) params.append("grade", selectedGrade);
@@ -190,7 +190,6 @@ const CurriculumPage = () => {
       const response = await axios.get(`${API}/curriculum?${params.toString()}`);
       const items = response.data;
 
-      // Extract unique modules and tools for this grade
       const modules = [...new Set(items.map(item => item.module))].sort();
       const tools = [...new Set(items.map(item => item.tool))].sort();
 
@@ -223,7 +222,6 @@ const CurriculumPage = () => {
 
   const handleGradeChange = (grade) => {
     setSelectedGrade(grade);
-    // Reset filters when grade changes
     setSelectedModule("");
     setSelectedTool("");
     setActiveFilterType(null);
@@ -234,7 +232,6 @@ const CurriculumPage = () => {
       setActiveFilterType(null);
     } else {
       setActiveFilterType(type);
-      // Clear the other filter
       if (type === 'module') {
         setSelectedTool("");
       } else {
@@ -257,7 +254,7 @@ const CurriculumPage = () => {
       <header className="bg-white/80 backdrop-blur-md border-b border-blue-100 sticky top-0 z-40 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
           <div className="flex flex-col gap-4">
-            {/* Top row - Back button and Title */}
+            {/* Top row */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Button
@@ -271,10 +268,10 @@ const CurriculumPage = () => {
                 </Button>
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shadow-md">
-                    <Layers className="h-6 w-6 text-white" />
+                    <GraduationCap className="h-6 w-6 text-white" />
                   </div>
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-slate-800">{boardParam}s</h1>
+                    <h1 className="text-xl sm:text-2xl font-bold text-slate-800">{boardParam}</h1>
                     <p className="text-sm text-slate-600">ICT360 Curriculum</p>
                   </div>
                 </div>
@@ -309,7 +306,7 @@ const CurriculumPage = () => {
               </div>
             </div>
 
-            {/* Grade Tabs - Horizontal Scrollable */}
+            {/* Grade Tabs */}
             <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
               <Tabs value={selectedGrade} onValueChange={handleGradeChange} className="w-full">
                 <TabsList className="inline-flex h-12 items-center justify-start rounded-lg bg-slate-100 p-1 gap-1">
@@ -451,7 +448,7 @@ const CurriculumPage = () => {
           {/* Results Count */}
           <div className="mb-4 sm:mb-6">
             <p className="text-base sm:text-lg text-slate-600">
-              {loading ? "Loading..." : `${curriculum.length} ${boardParam?.toLowerCase()}${curriculum.length === 1 ? '' : 's'} found in ${selectedGrade}`}
+              {loading ? "Loading..." : `${curriculum.length} item${curriculum.length === 1 ? '' : 's'} found in ${selectedGrade}`}
               {selectedModule && ` - ${selectedModule}`}
               {selectedTool && ` - ${selectedTool}`}
             </p>
@@ -495,7 +492,16 @@ const CurriculumPage = () => {
                       }}
                     />
                     <div className="absolute top-3 right-3 flex gap-2">
-                      <Badge className="bg-blue-600 text-white shadow-lg px-3 py-1 rounded-full text-sm">
+                      <Badge className={`shadow-lg px-3 py-1 rounded-full text-sm ${
+                        item.type === 'Project' 
+                          ? 'bg-green-600 text-white' 
+                          : 'bg-blue-600 text-white'
+                      }`}>
+                        {item.type}
+                      </Badge>
+                    </div>
+                    <div className="absolute top-3 left-3">
+                      <Badge className="bg-slate-800 text-white shadow-lg px-3 py-1 rounded-full text-sm">
                         {item.grade}
                       </Badge>
                     </div>
@@ -559,8 +565,16 @@ const CurriculumPage = () => {
               <div className="space-y-6 py-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
+                    <p className="text-sm font-medium text-slate-500">Type</p>
+                    <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.type}</p>
+                  </div>
+                  <div className="space-y-2">
                     <p className="text-sm font-medium text-slate-500">Grade</p>
                     <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.grade}</p>
+                  </div>
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-slate-500">Board</p>
+                    <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.board}</p>
                   </div>
                   <div className="space-y-2">
                     <p className="text-sm font-medium text-slate-500">Sessions</p>
@@ -573,10 +587,6 @@ const CurriculumPage = () => {
                   <div className="space-y-2">
                     <p className="text-sm font-medium text-slate-500">Module</p>
                     <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.module}</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p className="text-sm font-medium text-slate-500">Type</p>
-                    <p className="text-base sm:text-lg font-semibold text-slate-800">{selectedCurriculum.board}</p>
                   </div>
                 </div>
 
