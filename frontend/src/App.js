@@ -131,7 +131,7 @@ const BoardSelection = () => {
                       backfaceVisibility: 'hidden'
                     }}
                   >
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl flex flex-col h-48 w-48" style={{ transition: 'all 0.3s ease' }}>
+                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl flex flex-col h-52 w-52" style={{ transition: 'all 0.3s ease' }}>
                       {/* Board Label */}
                       <div className="relative">
                         <div 
@@ -146,9 +146,9 @@ const BoardSelection = () => {
                       <div className="flex-1 flex items-center justify-center py-2 px-2">
                         {board === 'ICT360' && (
                           <img 
-                            src="/ict360-logo.png" 
+                            src="/ict360-card-logo.png" 
                             alt="ICT360 Logo"
-                            className="w-20 h-20 object-contain group-hover:scale-110"
+                            className="w-24 h-24 object-contain group-hover:scale-110"
                             style={{ transition: 'transform 0.3s ease' }}
                           />
                         )}
@@ -191,7 +191,7 @@ const BoardSelection = () => {
 
                       {/* Description */}
                       <div className="px-2 pb-2 text-center">
-                        <p className="text-xs text-slate-600 leading-tight line-clamp-2">
+                        <p className="text-xs text-slate-600 leading-tight line-clamp-3">
                           {data.description}
                         </p>
                       </div>
